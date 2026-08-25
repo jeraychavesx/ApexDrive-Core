@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexDrive Core - Live Telemetry & FPV</title>
+  <link rel="stylesheet" href="css/live.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/assets/img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="pageLoader" class="page-loader">
+  <div class="loader-hud-content">
+    
+    <div class="rpm-display">
+      <span class="rpm-number" id="rpmValue">0000</span>
+      <span class="rpm-label">RPM</span>
+    </div>
+
+    <div class="shift-bar">
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led yellow"></span>
+      <span class="led yellow"></span>
+      <span class="led red"></span>
+      <span class="led red"></span>
+      <span class="led shift"></span>
+    </div>
+
+    <div class="track-container">
+      <div class="car-wrapper" id="carWrapper">
+        <img src="/assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
+      </div>
+      <div class="track-baseline"></div>
+    </div>
+
+    <div class="status-footer">
+      <span id="gearDisplay" class="gear-text">GEAR 1</span>
+      <span class="status-divider">/</span>
+      <span class="status-text" id="statusText">LAUNCHING...</span>
+    </div>
+
+  </div>
+</div>
+<header>
+<nav class="navbar" aria-label="Navegación principal">
+    <!-- ESPACIO EXCLUSIVO PARA EL LOGO -->
+    <a href="/" class="logo-area">
+        <div class="logo-image-space">
+            <img src="/assets/img/logo.png" alt="Logo de la marca">
+        </div>
+        <div class="logo-text">
+            <span class="logo-main">ApexDrive</span>
+            <span class="logo-sub">Core</span>
+        </div>
+    </a>
+    <!-- MENÚ ÚNICO DE NAVEGACIÓN -->
+    <ul class="nav-menu">
+        <li class="nav-item has-dropdown">
+            <a href="index.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Home <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/index.html#caracteristicas" class="dropdown-link">Características</a></li>
+                <li><a href="/index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
+                <li><a href="/index.html#ranking" class="dropdown-link">Ranking</a></li>
+                <li><a href="/index.html#equipo" class="dropdown-link">Equipo</a></li>
+                <li><a href="/index.html#contacto" class="dropdown-link">Contacto</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="competencias.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Competencias <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/competencias.html#reglamento" class="dropdown-link">Rulebook</a></li>
+                <li><a href="/competencias.html#proximos-eventos" class="dropdown-link">Torneos</a></li>
+                <li><a href="/competencias.html#leaderboard" class="dropdown-link">Leaderboard</a></li>                    
+                <li><a href="/competencias.html#vod-player" class="dropdown-link">Telemetría VOD</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="en-vivo.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                En Vivo <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/en-vivo.html#inicio" class="dropdown-link">Transmisión </a></li>
+                <li><a href="/en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
+            </ul>
+        </li>
+    </ul>
+    <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
+    <div class="nav-actions">
+        <a href="/index.html#cta" class="btn-cta">Empezar</a>
+    </div>
+</nav>
+<div class="spacer"></div>
+</header>
+<main class="live-container">
+    
+    <header class="live-header">
+      <div class="status-indicator">
+        <span class="pulse-dot" id="streamPulse"></span>
+        <span class="status-text" id="streamStatusText">TRANSMISIÓN EN VIVO</span>
+      </div>
+      <button class="cyber-btn-small" id="toggleStreamBtn">Simular Estado (On/Off)</button>
+    </header>
+
+    <section class="stream-wrapper">
+      <div class="hud-overlay">
+        <div class="hud-top-left">CAM_01 [CHASSIS_FPV]</div>
+        <div class="hud-top-right">LATENCY: <span id="latencyVal">12ms</span></div>
+        <div class="hud-bottom-left">SIGNAL: <span id="signalVal">98%</span></div>
+        <div class="hud-center-crosshair"></div>
+      </div>
+
+      <div class="video-container" id="videoContainer">
+        <iframe 
+          id="liveIframe"
+          src="https://www.youtube-nocookie.com/embed/live_stream?channel=YOUR_CHANNEL_ID&autoplay=1&mute=1" 
+          title="ApexDrive Live Stream" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="standby-container hidden" id="standbyContainer">
+        <div class="glitch-box">
+          <h2 class="glitch-text" data-text="NO LIVE SIGNAL">NO LIVE SIGNAL</h2>
+          <p>CIRCUITO APEX-ZERO EN STANDBY // ESPERANDO PRÓXIMO HIT</p>
+          <div class="radar-sweep"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="telemetry-grid">
+      
+      <article class="telemetry-card track-card">
+        <h3 class="card-title">MAPA DE PISTA // TRACK RADAR</h3>
+        <div class="track-wrapper">
+          <svg class="track-svg" viewBox="0 0 600 350" id="trackSvg">
+            <path id="circuitPath" d="M 100,80 Q 200,20 400,50 C 550,70 550,280 420,290 C 300,300 250,180 180,220 C 120,250 50,200 100,80 Z" 
+                  fill="none" stroke="rgba(31, 41, 61, 0.8)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 100,80 Q 200,20 400,50 C 550,70 550,280 420,290 C 300,300 250,180 180,220 C 120,250 50,200 100,80 Z" 
+                  fill="none" stroke="rgb(0, 243, 255)" stroke-width="2" stroke-dasharray="6,6"/>
+
+            <line x1="90" y1="70" x2="110" y2="90" stroke="rgb(255, 0, 85)" stroke-width="4" />
+            
+            <g id="carsGroup">
+              </g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="telemetry-card leaderboard-card">
+        <h3 class="card-title">LEADERBOARD EN VIVO</h3>
+        <table class="cyber-table">
+          <thead>
+            <tr>
+              <th>POS</th>
+              <th>PILOTO</th>
+              <th>CARRO</th>
+              <th>ÚLT. VUELTA</th>
+              <th>VELOCIDAD</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            </tbody>
+        </table>
+      </article>
+
+    </section>
+
+  </main>
+    <button class="boton-tema" id="interruptor" aria-label="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+  <script src="/js/main.js"></script>
+  <script src="js/live-telemetry.js"></script>
+</body>
+</html>

@@ -1,0 +1,1402 @@
+/* Variables Globales de Diseño (Paleta de Ingeniería Dark) */
+:root {
+    --bg-principal: rgb(12, 12, 15);
+    --bg-secundario: rgb(28, 28, 32);
+    --rojo-neon: rgb(215, 15, 35);
+    --rojo-glow: rgb(130, 0, 15);
+    --texto-principal: rgb(240, 240, 242);
+    --texto-secundario: rgb(160, 160, 165);
+}
+
+/* Variables sobreescritas para que el Modo Claro funcione dinámicamente */
+body.tema-claro {
+    --bg-principal: rgb(201, 201, 201);
+    --bg-secundario: rgb(190, 190, 190);
+    --texto-principal: rgb(26, 26, 31);
+    --texto-secundario: rgb(75, 85, 99);
+    --rojo-neon: rgb(195, 10, 28);
+    --rojo-glow: rgba(195, 10, 28, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+8. INTERRUPTOR ESTÉTICO DE TEMA
+========================================================================== */
+.boton-tema {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rojo-neon), var(--rojo-glow));
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 10px 20px rgba(215, 15, 35, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-tema:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 24px rgba(215, 15, 35, 0.5);
+}
+
+body.tema-claro .boton-tema {
+    background: linear-gradient(135deg, #1e1e24, #111115);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+    1. HEADER & BARRA SUPERIOR (NAVBAR)
+========================================================================== */
+/* ==========================================================================
+   Estructura Principal Navbar
+   ========================================================================== */
+.navbar {
+    background-color: var(--bg-secundario);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(160, 160, 165, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+/* Espaciador para evitar que la navbar fija solape el contenido */
+.spacer {
+    height: 75px;
+}
+
+/* ==========================================================================
+   Área del Logo
+   ========================================================================== */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-image-space {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(215, 15, 35, 0.05);
+    box-shadow: 0 0 14px rgba(211, 0, 0, 0.3);
+}
+
+.logo-image-space svg, 
+.logo-image-space img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-main {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--texto-principal);
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.logo-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    color: var(--rojo-neon);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+    text-shadow: 0 0 8px var(--rojo-glow);
+}
+
+/* ==========================================================================
+   Menú de Navegación Principal (UL)
+   ========================================================================== */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--rojo-neon);
+    text-shadow: 0 0 8px var(--rojo-glow);
+}
+
+/* Ícono del desplegable */
+.dropdown-icon {
+    font-size: 0.65rem;
+    transition: transform 0.3s ease;
+}
+
+/* Rotación del ícono al hacer hover */
+.has-dropdown:hover .dropdown-icon {
+    transform: rotate(180deg);
+    color: var(--rojo-neon);
+}
+
+/* ==========================================================================
+   Menú Desplegable (Submenú)
+   ========================================================================== */
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 180px;
+    background-color: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.15);
+    border-radius: 6px;
+    padding: 10px 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Animación al interactuar */
+.has-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    display: block;
+    padding: 8px 18px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-link:hover {
+    background-color: rgba(215, 15, 35, 0.1);
+    color: var(--rojo-neon);
+}
+
+/* ==========================================================================
+   Botón CTA
+   ========================================================================== */
+.btn-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--texto-principal);
+    background-color: transparent;
+    border: 2px solid var(--rojo-neon);
+    padding: 10px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(215, 15, 35, 0.1);
+}
+
+.btn-cta:hover {
+    background-color: var(--rojo-neon);
+    color: rgb(12, 12, 15);
+    box-shadow: 0 0 15px var(--rojo-neon), 0 0 25px var(--rojo-glow);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   2. SECCIÓN HERO (IMPACTO VISUAL)
+   ========================================================================== */
+.hero-section {
+    padding: 100px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(100vh - 75px);
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: var(--texto-principal);
+}
+
+.hero-content p {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--texto-secundario);
+    margin-bottom: 40px;
+}
+
+/* Espacio para el video / simulación interactiva */
+.hero-video-mockup {
+    flex: 1;
+    height: 400px;
+    background-color: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+    transition: background-color 0.3s ease;
+}
+
+.video-placeholder-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: none;
+}
+
+.video-placeholder-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.video-placeholder-text {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(160, 160, 165, 0.4);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   3. SECCIÓN DOLOR DEL CLIENTE (ESCUELAS DE CONDUCCIÓN)
+   ========================================================================== */
+.features-section {
+    padding: 100px 6%;
+    background-color: rgba(28, 28, 32, 0.4);
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+}
+
+.section-title span {
+    color: var(--rojo-neon);
+    text-shadow: 0 0 10px var(--rojo-glow);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--bg-secundario);
+    padding: 40px 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(160, 160, 165, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--rojo-neon);
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    background-color: rgba(215, 15, 35, 0.1);
+    border-radius: 4px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rojo-neon);
+    font-weight: bold;
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card p {
+    text-align: justify;
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. SECCIÓN ANATOMÍA DEL CARRO (HARDWARE 3D)
+   ========================================================================== */
+.hardware-section {
+    padding: 100px 6%;
+}
+
+.hardware-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.hardware-render {
+    flex: 1;
+    min-width: 320px;
+    height: 400px;
+    background-color: var(--bg-secundario);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(160, 160, 165, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.hardware-specs {
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.spec-item {
+    background-color: rgba(28, 28, 32, 0.6);
+    padding: 20px;
+    border-left: 4px solid var(--rojo-neon);
+    border-radius: 0 6px 6px 0;
+    transition: background-color 0.3s ease;
+}
+
+body.tema-claro .spec-item {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.spec-item h4 {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.85rem;
+    color: var(--texto-principal);
+    margin-bottom: 5px;
+}
+
+.spec-item p {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. SECCIÓN FORMULARIO DE CONTACTO
+   ========================================================================== */
+.contact-section {
+    padding: 100px 6%;
+    background-color: var(--bg-secundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    background-color: var(--bg-principal);
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    padding: 14px;
+    border-radius: 4px;
+    color: var(--texto-principal);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--rojo-neon);
+    box-shadow: 0 0 10px rgba(215, 15, 35, 0.2);
+}
+
+.btn-submit {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    background-color: var(--rojo-neon);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px var(--rojo-glow);
+}
+
+body.tema-claro .btn-submit {
+    color: white;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 20px var(--rojo-neon), 0 0 30px var(--rojo-glow);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   6. RESPONSIVIDAD (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar { padding: 15px 4%; }
+    .nav-links { display: none; }
+    .hero-section { flex-direction: column; text-align: center; padding: 60px 4%; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-video-mockup { width: 100%; height: 300px; }
+}
+
+/* ==========================================================================
+   7. SECCIÓN EQUIPO (DISEÑO MEJORADO Y DETALLADO)
+   ========================================================================== */
+.equipo {
+    padding: 100px 6%;
+    background-color: rgba(12, 12, 15, 0.4);
+}
+
+.team-container { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 30px; 
+    align-items: center; 
+    margin-top: 30px; 
+}
+
+.team-row { 
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; 
+    width: 100%; 
+    flex-wrap: wrap; 
+}
+
+/* Estilo de Tarjeta Premium de Ingeniería */
+.team-member.card-style { 
+    background-color: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.05);
+    border-radius: 12px;
+    padding: 40px 25px; 
+    text-align: center; 
+    width: 290px; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.tema-claro .team-member.card-style {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.team-member.card-style:hover {
+    transform: translateY(-10px);
+    border-color: var(--rojo-neon);
+    box-shadow: 0 12px 24px rgba(215, 15, 35, 0.15);
+}
+
+/* Espacio e Interacción para las Fotografías */
+.team-member img { 
+    width: 110px; 
+    height: 110px; 
+    border-radius: 50%; 
+    border: 2px solid rgba(255, 0, 0, 0.5); 
+    object-fit: cover; 
+    margin-bottom: 20px; 
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.team-member.card-style:hover img {
+    border: 3.5px solid var(--rojo-neon);
+    border-color: var(--rojo-neon);
+    transform: scale(1.05);
+}
+
+.team-member h4 { 
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem; 
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 8px; 
+}
+
+.team-member p { 
+    color: var(--rojo-neon); 
+    font-size: 0.75rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   HUD TELEMETRÍA (SIMULACIÓN EN VIVO)
+   ========================================================================== */
+.hero-video-mockup {
+    position: relative;
+    overflow: hidden;
+}
+
+.hud-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle, rgba(12,12,15,0.2) 0%, rgba(12,12,15,0.85) 100%);
+    border: 1px solid var(--rojo-neon);
+    box-shadow: inset 0 0 15px rgba(215, 15, 35, 0.2);
+}
+
+.hud-status {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: var(--rojo-neon);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 1px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--rojo-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--rojo-neon);
+    animation: pulsar 1.2s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+.hud-metrics {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.7rem;
+    color: var(--texto-principal);
+    display: flex;
+    justify-content: space-between;
+    background: rgba(28, 28, 32, 0.7);
+    padding: 10px 15px;
+    border-radius: 4px;
+    border-left: 3px solid var(--rojo-neon);
+}
+
+.hud-metrics span {
+    color: var(--rojo-neon);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   STATS BANNER & FOOTER HUD
+   ========================================================================== */
+.stats-banner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-secundario);
+    border-top: 1px solid rgba(160, 160, 165, 0.1);
+    border-bottom: 1px solid rgba(160, 160, 165, 0.1);
+    padding: 30px 6%;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--texto-principal);
+}
+
+.stat-number.status-online {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.stat-label {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.65rem;
+    color: var(--rojo-neon);
+    letter-spacing: 2px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(160, 160, 165, 0.15);
+}
+
+.footer-hud {
+    background-color: var(--bg-principal);
+    border-top: 1px solid var(--rojo-neon);
+    padding: 30px 6%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-status {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.7rem;
+    color: var(--texto-principal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .stat-divider { display: none; }
+    .footer-content { flex-direction: column; text-align: center; }
+}
+
+/* ==========================================================================
+   SECCIÓN FLOTA OFICIAL (APEXDRIVE ZERO-1)
+   ========================================================================== */
+.flota-section {
+    padding: 80px 6%;
+    background-color: var(--bg-principal);
+}
+
+.section-subtitle {
+    color: var(--texto-secundario);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+}
+
+.flota-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.flota-card-visual {
+    background-color: var(--bg-secundario);
+    border: 1px solid var(--rojo-neon);
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 20px rgba(215, 15, 35, 0.15);
+}
+
+.badge-hud {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--rojo-neon);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+}
+
+.car-placeholder {
+    font-size: 6rem;
+    color: var(--rojo-neon);
+    margin: 30px 0;
+    text-shadow: 0 0 25px var(--rojo-glow);
+}
+
+.flota-tag {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    letter-spacing: 2px;
+}
+
+.flota-specs h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--texto-principal);
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+}
+
+.specs-list {
+    list-style: none;
+    padding: 0;
+}
+
+.specs-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(160, 160, 165, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.spec-label {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.8rem;
+    color: var(--rojo-neon);
+}
+
+.spec-val {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   VISTA PREVIA LEADERBOARD HUD (TABLA)
+   ========================================================================== */
+.mini-leaderboard {
+    padding: 80px 6%;
+    background-color: var(--bg-secundario);
+}
+
+.leaderboard-table-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow-x: auto; /* Garantiza scroll horizontal en celulares */
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    border-radius: 8px;
+}
+
+.hud-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.hud-table th {
+    background-color: var(--bg-principal);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: var(--rojo-neon);
+    padding: 18px 20px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--rojo-neon);
+}
+
+.hud-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(160, 160, 165, 0.1);
+    color: var(--texto-principal);
+}
+
+.hud-table tbody tr:hover {
+    background-color: rgba(215, 15, 35, 0.08);
+}
+
+.podium-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.podium-badge.gold { color: #ffd700; }
+.podium-badge.silver { color: #c0c0c0; }
+.podium-badge.bronze { color: #cd7f32; }
+
+.time-highlight {
+    font-family: 'Michroma', sans-serif;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   LAYOUT DEL FORMULARIO CON PALANCA A LA DERECHA (HUD CYBERPUNK)
+   ========================================================================== */
+
+.contact-form-cyberpunk {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  background: rgba(12, 12, 18, 0.85);
+  border: 1px solid rgba(215, 15, 35, 0.3);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(215, 15, 35, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* Grilla del Formulario */
+.form-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+/* Disposición Lado a Lado en Pantallas Medianas y Grandes */
+@media (min-width: 768px) {
+  .form-layout-grid {
+    grid-template-columns: 1fr 240px;
+  }
+}
+
+/* Columna Izquierda (Campos) */
+.form-inputs-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  color: var(--rojo-neon, #d70f23);
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(20, 20, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rojo-neon, #d70f23);
+  box-shadow: 0 0 10px rgba(215, 15, 35, 0.4);
+}
+
+/* Columna Derecha (Palanca Gated Shifter) */
+.form-shifter-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.gated-shifter-container {
+  width: 100%;
+  max-width: 220px;
+  background: rgba(18, 18, 26, 0.95);
+  border: 2px solid rgba(215, 15, 35, 0.4);
+  border-radius: 14px;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 5px 20px rgba(0, 0, 0, 0.6);
+  user-select: none;
+}
+
+.gated-plate-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+}
+
+.plate-title {
+  color: var(--rojo-neon, #d70f23);
+  letter-spacing: 1px;
+}
+
+.gear-status {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Placa con Rejilla Metálica */
+.gated-plate {
+  position: relative;
+  width: 110px;
+  height: 200px;
+  background: linear-gradient(180deg, #1b1b26 0%, #08080d 100%);
+  border: 2px solid #333344;
+  border-radius: 12px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 0 10px rgba(215, 15, 35, 0.2);
+  display: flex;
+  justify-content: center;
+  touch-action: none;
+}
+
+.gated-channel {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  width: 22px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: inset 0 0 8px #000;
+}
+
+/* Ranuras N y D */
+.gate-slot {
+  position: absolute;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.slot-n {
+  top: 22px;
+  color: var(--rojo-neon, #d70f23);
+  text-shadow: 0 0 8px var(--rojo-neon, #d70f23);
+}
+
+.slot-d {
+  bottom: 22px;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.slot-d.active {
+  color: #10b981;
+  text-shadow: 0 0 12px #10b981;
+}
+
+/* Pomo de la Palanca */
+.gated-knob {
+  position: absolute;
+  top: 15px;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at 30% 30%, #4a4a5a, #111118);
+  border: 2px solid var(--rojo-neon, #d70f23);
+  border-radius: 50%;
+  cursor: grab;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.8), 0 0 10px rgba(215, 15, 35, 0.5);
+}
+
+.gated-knob:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.knob-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--rojo-neon, #d70f23);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--rojo-neon, #d70f23);
+}
+
+.gated-instruction {
+  margin-top: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  color: #888899;
+  letter-spacing: 0.5px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   APEXDRIVE CORE - MODO CLARO (body.tema-claro)
+   Sincronizado con el interruptor #interruptor y localStorage
+   ========================================================================== */
+
+/* 1. Interior y Marco del Cuadro / Formulario Principal */
+body.tema-claro .contact-form-cyberpunk {
+  background: rgba(240, 240, 242, 0.95);
+  border: 1px solid var(--rojo-neon);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 15px var(--rojo-glow);
+  color: var(--texto-principal);
+}
+
+/* 2. Labels e Inputs del Formulario */
+body.tema-claro .form-group label {
+  color: var(--rojo-neon);
+  font-weight: 700;
+}
+
+body.tema-claro .form-group input,
+body.tema-claro .form-group select,
+body.tema-claro .form-group textarea {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--texto-principal);
+}
+
+body.tema-claro .form-group input::placeholder,
+body.tema-claro .form-group textarea::placeholder {
+  color: var(--texto-secundario);
+}
+
+body.tema-claro .form-group input:focus,
+body.tema-claro .form-group select:focus,
+body.tema-claro .form-group textarea:focus {
+  border-color: var(--rojo-neon);
+  box-shadow: 0 0 8px var(--rojo-glow);
+  background: #ffffff;
+}
+
+/* 3. Consola Interior de la Palanca (Gated Shifter) */
+body.tema-claro .gated-shifter-container {
+  background: var(--bg-secundario);
+  border: 2px solid var(--rojo-neon);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.06), 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Textos de Estado e Instrucciones */
+body.tema-claro .plate-title {
+  color: var(--rojo-neon);
+}
+
+body.tema-claro .gear-status {
+  color: var(--texto-principal);
+}
+
+body.tema-claro .gated-instruction {
+  color: var(--texto-secundario);
+}
+
+/* 4. Placa de Rejilla Metálica (Efecto Aluminio / Acero Cepillado) */
+body.tema-claro .gated-plate {
+  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%);
+  border: 2px solid #9ca3af;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Canal oscuro para la ranura del riel */
+body.tema-claro .gated-channel {
+  background: #1e293b; /* Canal profundo para mantener la profundidad del riel */
+  border: 1px solid #475569;
+}
+
+/* Indicadores de Posición N y D */
+body.tema-claro .slot-n {
+  color: var(--rojo-neon);
+  text-shadow: 0 0 4px var(--rojo-glow);
+}
+
+body.tema-claro .slot-d {
+  color: var(--texto-secundario);
+}
+
+body.tema-claro .slot-d.active {
+  color: #059669; /* Verde de marcha engranada */
+  text-shadow: 0 0 8px rgba(5, 150, 105, 0.4);
+}
+
+/* ==========================================================================
+   LOADER HUD SIN CUADRO (1.3s FAST-LAUNCH) - APEXDRIVE CORE
+   ========================================================================== */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-principal, #0b0c10);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s ease;
+  backdrop-filter: blur(6px); /* Desenfoque sutil si hay fondo debajo */
+}
+
+.page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Contenedor Flotante Transparente */
+.loader-hud-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 480px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  position: relative;
+}
+
+/* 1. Tacómetro Digital Gigante y Minimalista */
+.rpm-display {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.rpm-number {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4.2rem;
+  font-weight: 900;
+  color: var(--rojo-neon, #ff0055);
+  text-shadow: 0 0 20px var(--rojo-glow, rgba(255, 0, 85, 0.6)),
+               0 0 40px rgba(255, 0, 85, 0.2);
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.rpm-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto-secundario, #8a8d9b);
+  letter-spacing: 3px;
+}
+
+/* 2. Shift Lights Integradas */
+.shift-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.led {
+  width: 12px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.08s ease, box-shadow 0.08s ease;
+}
+
+.led.green.active {
+  background-color: #00ff66;
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.8);
+}
+
+.led.yellow.active {
+  background-color: #ffcc00;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
+}
+
+.led.red.active {
+  background-color: var(--rojo-neon, #ff0055);
+  box-shadow: 0 0 12px var(--rojo-neon, #ff0055);
+}
+
+.led.shift.active {
+  background-color: #00f3ff;
+  box-shadow: 0 0 15px #00f3ff;
+}
+
+/* 3. Pista de Salida y Auto */
+.track-container {
+  position: relative;
+  width: 100%;
+  height: 45px;
+  margin-bottom: 15px;
+}
+
+.car-wrapper {
+  position: absolute;
+  left: 0%;
+  bottom: 4px;
+  width: 90px;
+  transition: transform 0.2s ease;
+  will-change: transform, left;
+}
+
+.car-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px var(--rojo-glow, rgba(255, 0, 85, 0.5)));
+}
+
+/* Derrape/Desplazamiento ágil en aceleración */
+.car-wrapper.drifting {
+  transform: rotate(-3deg) translateY(-2px);
+}
+
+.car-wrapper.exit-sweep {
+  transition: left 0.25s cubic-bezier(0.4, 0, 1, 1);
+  left: 115% !important;
+}
+
+/* Línea de pista tipo HUD */
+.track-baseline {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--rojo-neon, #ff0055) 50%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 8px var(--rojo-neon, #ff0055);
+  opacity: 0.8;
+}
+
+/* 4. Footer Telemetría Tecnológica */
+.status-footer {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.gear-text {
+  color: #00f3ff;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+}
+
+.status-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.status-text {
+  color: var(--texto-secundario, #8a8d9b);
+  font-weight: 500;
+}
+
+/* Compatibilidad Automática con Tema Claro */
+body.tema-claro .page-loader {
+  background-color: rgba(240, 242, 245, 0.96);
+}
+
+body.tema-claro .led {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.1);
+}

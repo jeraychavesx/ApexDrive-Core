@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexDrive Core</title>
+    <link rel="stylesheet" href="\Users\aprendiz.25BBOGCPMFSP125\Downloads\ApexDrive\ApexDrive\css\styles.css">
+    <link rel="icon" href="/assets/img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<header>
+<nav class="navbar" aria-label="Navegación principal">
+    <!-- ESPACIO EXCLUSIVO PARA EL LOGO -->
+    <a href="/" class="logo-area">
+        <div class="logo-image-space">
+            <img src="/assets/img/logo.png" alt="Logo de la marca">
+        </div>
+        <div class="logo-text">
+            <span class="logo-main">ApexDrive</span>
+            <span class="logo-sub">Core</span>
+        </div>
+    </a>
+    <!-- MENÚ ÚNICO DE NAVEGACIÓN -->
+    <ul class="nav-menu">
+        <li class="nav-item has-dropdown">
+            <a href="index.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Home <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/index.html#inicio" class="dropdown-link">Inicio</a></li>
+                <li><a href="/index.html#caracteristicas" class="dropdown-link">Características</a></li>
+                <li><a href="/index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
+                <li><a href="/index.html#ranking" class="dropdown-link">Ranking</a></li>
+                <li><a href="/index.html#equipo" class="dropdown-link">Equipo</a></li>
+                <li><a href="/index.html#contacto" class="dropdown-link">Contacto</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="competencias.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Competencias <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/competencias.html#reglamento" class="dropdown-link">Rulebook</a></li>
+                <li><a href="/competencias.html#proximos-eventos" class="dropdown-link">Torneos</a></li>
+                <li><a href="/competencias.html#leaderboard" class="dropdown-link">Leaderboard</a></li>                    
+                <li><a href="/competencias.html#vod-player" class="dropdown-link">Telemetría VOD</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="en-vivo.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                En Vivo <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/en-vivo.html#stream" class="dropdown-link">Transmisión </a></li>
+                <li><a href="/en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
+            </ul>
+        </li>
+    </ul>
+    <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
+    <div class="nav-actions">
+        <a href="/index.html#cta" class="btn-cta">Empezar</a>
+    </div>
+</nav>
+<div class="spacer"></div>
+</header>
+<body>
+<div id="pageLoader" class="page-loader">
+  <div class="loader-hud-content">
+    
+    <div class="rpm-display">
+      <span class="rpm-number" id="rpmValue">0000</span>
+      <span class="rpm-label">RPM</span>
+    </div>
+
+    <div class="shift-bar">
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led yellow"></span>
+      <span class="led yellow"></span>
+      <span class="led red"></span>
+      <span class="led red"></span>
+      <span class="led shift"></span>
+    </div>
+
+    <div class="track-container">
+      <div class="car-wrapper" id="carWrapper">
+        <img src="/assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
+      </div>
+      <div class="track-baseline"></div>
+    </div>
+
+    <div class="status-footer">
+      <span id="gearDisplay" class="gear-text">GEAR 1</span>
+      <span class="status-divider">/</span>
+      <span class="status-text" id="statusText">LAUNCHING...</span>
+    </div>
+
+  </div>
+</div>
+<!-- ESPACIADOR PARA EVITAR SOLAPAMIENTO DE LA NAVBAR FIJA --><!-- CONTENIDO PRINCIPAL ENCAPSULADO -->
+<main>
+    <!-- 2. SECCIÓN HERO (Sincronizada con .hero-section) -->
+    <section class="hero-section" id="inicio">
+        <div class="hero-content">
+            <h1>Teleoperación de Alto Rendimiento</h1>
+            <p>Domina el circuito real desde el mundo virtual con telemetría de ultra-baja latencia.</p>
+            <a href="#contacto" class="btn-submit" style="text-decoration: none; display: inline-block;">Unirse a un Torneo</a>
+        </div>
+        <!-- Espacio para video / simulación interactiva -->
+        <div class="hero-video-mockup">
+            <div class="video-placeholder-img">
+                <span class="video-placeholder-text">Simulación FPV / Stream en vivo</span>
+            </div>
+        </div>
+    </section>
+    <!-- 3. SECCIÓN CARACTERÍSTICAS / DOLOR DEL CLIENTE (Sincronizada con .features-section) -->
+    <section class="features-section" id="caracteristicas">
+        <h2 class="section-title">Nuestras <span>Características</span></h2>
+        <div class="cards-grid">
+            <article class="card">
+                <div class="card-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Transmisión FPV Avanzada</h3>
+                <p>Experiencia inmersiva con video digital de latencia ultra-baja diseñada para control en tiempo real.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3>Telemetría Dinámica</h3>
+                <p>Captura de datos críticos para la evaluación técnica del piloto y monitoreo de rendimiento instantáneo.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Hardware Escalable 3D</h3>
+                <p>Chasis modular optimizado para competencia, reparaciones rápidas y personalización avanzada.</p>
+            </article>
+        </div>
+    </section>
+    <section class="flota-section" id="flota">
+    <h2 class="section-title">Flota Oficial <span>ApexDrive Zero-1</span></h2>
+    <p class="section-subtitle">Vehículo a escala estandarizado para competencia de alto rendimiento.</p>
+
+    <div class="flota-container">
+        <div class="flota-card-visual">
+            <div class="badge-hud">SPEC A - 2026</div>
+            <div class="car-placeholder">
+                <i class="fas fa-car-side car-icon"></i>
+            </div>
+            <span class="flota-tag">CHASIS MODULAR PETG 3D</span>
+        </div>
+
+        <div class="flota-specs">
+            <h3>Especificaciones de Teleoperación</h3>
+            <ul class="specs-list">
+                <li>
+                    <span class="spec-label"><i class="fas fa-camera"></i> Cámara FPV:</span>
+                    <span class="spec-val">Sensor HD 120 FPS / Transmisión Digital 5.8 GHz</span>
+                </li>
+                <li>
+                    <span class="spec-label"><i class="fas fa-microchip"></i> Procesamiento:</span>
+                    <span class="spec-val">Controlador PWM de respuesta inmediata (< 8ms)</span>
+                </li>
+                <li>
+                    <span class="spec-label"><i class="fas fa-bolt"></i> Alimentación:</span>
+                    <span class="spec-val">Batería LiPo 2S con Telemetría de Voltaje activa</span>
+                </li>
+                <li>
+                    <span class="spec-label"><i class="fas fa-cubes"></i> Estructura:</span>
+                    <span class="spec-val">Chasis impreso en PETG de alta resistencia a impacto</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="mini-leaderboard" id="ranking">
+    <h2 class="section-title">Top <span>Pilotos de la Semana</span></h2>
+    
+    <div class="leaderboard-table-container">
+        <table class="hud-table">
+            <thead>
+                <tr>
+                    <th>POS</th>
+                    <th>PILOTO</th>
+                    <th>ESCUDERÍA</th>
+                    <th>MEJOR TIEMPO</th>
+                    <th>PUNTOS ELO</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="top-1">
+                    <td><span class="podium-badge gold">🥇 01</span></td>
+                    <td><strong>CyberRacer_X</strong></td>
+                    <td>Redline Dynamics</td>
+                    <td class="time-highlight">34.215s</td>
+                    <td>1,250 PTS</td>
+                </tr>
+                <tr class="top-2">
+                    <td><span class="podium-badge silver">🥈 02</span></td>
+                    <td><strong>ApexKitten</strong></td>
+                    <td>Ghost Racing</td>
+                    <td class="time-highlight">34.890s</td>
+                    <td>1,180 PTS</td>
+                </tr>
+                <tr class="top-3">
+                    <td><span class="podium-badge bronze">🥉 03</span></td>
+                    <td><strong>Vortex_JP</strong></td>
+                    <td>Neón Drivers</td>
+                    <td class="time-highlight">35.012s</td>
+                    <td>1,090 PTS</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="competencias.html" class="btn-submit" style="text-decoration: none; display: inline-block;">
+            Ver Clasificación Completa y Torneos <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+    <!-- 4. SECCIÓN EQUIPO (ID corregido en minúsculas) -->
+    <section class="equipo" id="equipo">
+        <h2 class="section-title">Nuestro <span>Equipo</span></h2>
+        <div class="team-container">
+            <div class="team-row">
+                <div class="team-member card-style">
+                    <img src="assets/img/team/yeimmy.png" alt="Yeimmy Alexandra Canchala">
+                    <h4>Yeimmy Alexandra<br>Canchala</h4>
+                    <p>Analista de Requisitos</p>
+                </div>
+                <div class="team-member card-style">
+                    <img src="assets/img/team/jeray.png" alt="Jeray Santiago Chaves">
+                    <h4>Jeray Santiago<br>Chaves</h4>
+                    <p>Tester / QA</p>
+                </div>
+                <div class="team-member card-style">
+                    <img src="assets/img/team/stid.png" alt="Stid Alejandro Garcia">
+                    <h4>Stid Alejandro<br>Garcia</h4>
+                    <p>Desarrollador Frontend</p>
+                </div>
+            </div>
+            <div class="team-row">
+                <div class="team-member card-style">
+                    <img src="assets/img/team/harold.png" alt="Harold Santiago Mengua">
+                    <h4>Harold Santiago<br>Mengua</h4>
+                    <p>Desarrollador Backend</p>
+                </div>
+                <div class="team-member card-style">
+                    <img src="assets/img/team/joscelyn.png" alt="Joscelyn Michelle Naranjo">
+                    <h4>Joscelyn Michelle<br>Naranjo</h4>
+                    <p>Diseñadora UX/UI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="stats-banner">
+    <div class="stat-item">
+        <span class="stat-number" id="stat-latency">&lt; 12ms</span>
+        <span class="stat-label">LATENCIA PROMEDIO</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-number">1,480+</span>
+        <span class="stat-label">PILOTOS REGISTRADOS</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-number">95.4K</span>
+        <span class="stat-label">VUELTAS COMPLETADAS</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-number status-online">● ONLINE</span>
+        <span class="stat-label">ESTADO RED LAN</span>
+    </div>
+</section>
+
+
+    <!-- 5. SECCIÓN FORMULARIO DE CONTACTO (IDs y atributos for únicos y corregidos) -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title" style="margin-bottom: 20px;">Registrar <span>Evento</span></h2>
+        <p style="color: var(--texto-secundario); margin-bottom: 40px; text-align: center; max-width: 500px;">
+            Déjanos tus datos para registrarte y poder estar atento a proximas carreras y eventos.
+        </p>
+        <form class="contact-form-cyberpunk" id="telemetryForm">
+  <div class="form-layout-grid">
+    
+    <div class="form-inputs-column">
+      <div class="form-group">
+        <label for="pilotName">// NOMBRE O EMPRESA</label>
+        <input type="text" id="pilotName" required placeholder="Ej: ProDriver_01">
+      </div>
+
+      <div class="form-group">
+        <label for="pilotEmail">// CORREO DE PILOTO O EMPRESA</label>
+        <input type="email" id="pilotEmail" required placeholder="piloto@apexdrive.io">
+      </div>
+
+      <div class="form-group">
+        <label for="circuitSelect">// CIUDAD</label>
+        <input type="text" id="circuitSelect" required placeholder="Ej: Bogotá">
+      </div>
+
+      <div class="form-group">
+        <label for="telemetryNotes">// MENSAJE</label>
+        <textarea id="telemetryNotes" rows="3" placeholder="Especificaciones de setup, telemetría o consulta..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-shifter-column">
+      <div class="gated-shifter-container">
+        <div class="gated-plate-header">
+          <span class="plate-title">// SHIFTER ENGAGE</span>
+          <span class="gear-status" id="gatedGearDisplay">GEAR: N</span>
+        </div>
+
+        <div class="gated-plate" id="gatedPlate">
+          <div class="gated-channel"></div>
+          
+          <div class="gate-slot slot-n">N</div>
+          <div class="gate-slot slot-d">D</div>
+
+          <div class="gated-knob" id="gatedKnob" role="button" aria-label="Enganchar Transmisión">
+            <div class="knob-head">
+              <div class="knob-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="gated-instruction" id="gatedInstruction">
+          ARRASTRA ABAJO [D]<br>PARA ENVIAR
+        </span>
+      </div>
+    </div>
+
+  </div>
+</form>
+    </section>
+</main>
+<!-- BOTÓN FLOTANTE PARA CAMBIO DE TEMA -->
+<button id="interruptor" class="boton-tema" aria-label="Cambiar tema visual">
+    <i class="fas fa-moon"></i>
+</button>
+<footer class="footer-hud">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="logo-main">ApexDrive</span> <span class="logo-sub">Core</span>
+            <p>Plataforma de E-Sports Físicos & Teleoperación de Alto Rendimiento.</p>
+        </div>
+        <div class="footer-status">
+            <span class="pulse-dot"></span> SERVIDOR BOGOTÁ: <strong>CONECTADO (4ms)</strong>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 ApexDrive Core. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+<script src="\Users\aprendiz.25BBOGCPMFSP125\Downloads\ApexDrive\ApexDrive\js\main.js"></script>
+</body>
+</html>

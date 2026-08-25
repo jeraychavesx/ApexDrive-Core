@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexDrive Core</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/competencias.css">
+    <link rel="icon" href="/assets/img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<header>
+<nav class="navbar" aria-label="Navegación principal">
+    <!-- ESPACIO EXCLUSIVO PARA EL LOGO -->
+    <a href="/" class="logo-area">
+        <div class="logo-image-space">
+            <img src="/assets/img/logo.png" alt="Logo de la marca">
+        </div>
+        <div class="logo-text">
+            <span class="logo-main">ApexDrive</span>
+            <span class="logo-sub">Core</span>
+        </div>
+    </a>
+    <!-- MENÚ ÚNICO DE NAVEGACIÓN -->
+    <ul class="nav-menu">
+        <li class="nav-item has-dropdown">
+            <a href="index.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Home <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/index.html#caracteristicas" class="dropdown-link">Características</a></li>
+                <li><a href="/index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
+                <li><a href="/index.html#ranking" class="dropdown-link">Ranking</a></li>
+                <li><a href="/index.html#equipo" class="dropdown-link">Equipo</a></li>
+                <li><a href="/index.html#contacto" class="dropdown-link">Contacto</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="competencias.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                Competencias <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/competencias.html#reglamento" class="dropdown-link">Rulebook</a></li>
+                <li><a href="/competencias.html#proximos-eventos" class="dropdown-link">Torneos</a></li>
+                <li><a href="/competencias.html#leaderboard" class="dropdown-link">Leaderboard</a></li>                    
+                <li><a href="/competencias.html#vod-player" class="dropdown-link">Telemetría VOD</a></li>
+            </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+            <a href="en-vivo.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
+                En Vivo <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="/en-vivo.html#stream" class="dropdown-link">Transmisión </a></li>
+                <li><a href="/en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
+            </ul>
+        </li>
+    </ul>
+    <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
+    <div class="nav-actions">
+        <a href="/index.html#cta" class="btn-cta">Empezar</a>
+    </div>
+</nav>
+<div class="spacer"></div>
+</header>
+<body>
+    <div id="pageLoader" class="page-loader">
+  <div class="loader-hud-content">
+    
+    <div class="rpm-display">
+      <span class="rpm-number" id="rpmValue">0000</span>
+      <span class="rpm-label">RPM</span>
+    </div>
+
+    <div class="shift-bar">
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led green"></span>
+      <span class="led yellow"></span>
+      <span class="led yellow"></span>
+      <span class="led red"></span>
+      <span class="led red"></span>
+      <span class="led shift"></span>
+    </div>
+
+    <div class="track-container">
+      <div class="car-wrapper" id="carWrapper">
+        <img src="/assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
+      </div>
+      <div class="track-baseline"></div>
+    </div>
+
+    <div class="status-footer">
+      <span id="gearDisplay" class="gear-text">GEAR 1</span>
+      <span class="status-divider">/</span>
+      <span class="status-text" id="statusText">LAUNCHING...</span>
+    </div>
+
+  </div>
+</div>
+        <section class="hero-competencias">
+            <div class="hero-comp-content">
+                <span class="badge-hud pulse-red"><i class="fas fa-circle"></i> EVENTO ESTELAR LAN</span>
+                <h1>APEXDRIVE <span>GRAND PRIX 2026</span></h1>
+                <p>Circuito Presencial Bogotá — Teleoperación FPV en Pista Real</p>
+                
+                <div class="countdown-hud" id="countdown-timer">
+                    <div class="time-block">
+                        <span id="cd-days">02</span>
+                        <small>DÍAS</small>
+                    </div>
+                    <span class="colon">:</span>
+                    <div class="time-block">
+                        <span id="cd-hours">14</span>
+                        <small>HORAS</small>
+                    </div>
+                    <span class="colon">:</span>
+                    <div class="time-block">
+                        <span id="cd-minutes">35</span>
+                        <small>MINS</small>
+                    </div>
+                    <span class="colon">:</span>
+                    <div class="time-block">
+                        <span id="cd-seconds">18</span>
+                        <small>SEGS</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rulebook-section" id="reglamento">
+            <h2 class="section-title">Reglamento <span>Deportivo HUD</span></h2>
+            <p class="section-subtitle">Código de conducta, penalizaciones del sistema y paridad técnica.</p>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon"><i class="fas fa-traffic-light"></i></div>
+                    <h3>Falsa Salida (Jump Start)</h3>
+                    <p>Arrancar antes de la luz verde activa un bloqueo automático de señal PWM al motor por 3 segundos más penalización de tiempo en pits.</p>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon"><i class="fas fa-road"></i></div>
+                    <h3>Límites de Pista</h3>
+                    <p>Superar los bordes delimitadores con más de 2 ruedas resulta en advertencia. La tercera infracción suma +2.00s al tiempo global de vuelta.</p>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon"><i class="fas fa-car-crash"></i></div>
+                    <h3>Conducta Antibloqueo</h3>
+                    <p>Las colisiones intencionadas o bloqueos agresivos en recta con llevan descalificación directa de la manga y pérdida de ELO.</p>
+                </div>
+
+                <div class="rule-card highlight-card">
+                    <div class="rule-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Especificación de Flota Paritaria</h3>
+                    <p>Todos los pilotos compiten con el chasis provisto por la organización (ApexDrive Zero-1). Queda prohibida cualquier modificación física o de firmware no autorizada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="eventos-section" id="proximos-eventos">
+            <h2 class="section-title">Torneos y <span>Salas Activas</span></h2>
+
+            <div class="eventos-grid">
+                <div class="evento-card">
+                    <div class="evento-header">
+                        <span class="status-badge live"><i class="fas fa-broadcast-tower"></i> EN VIVO</span>
+                        <span class="cupos-badge"><i class="fas fa-users"></i> 16/16 Pilotos</span>
+                    </div>
+                    <h3>Manga A: Clasificatoria Pro</h3>
+                    <p class="evento-meta"><i class="fas fa-map-marker-alt"></i> Pista LAN Centro — Bogotá</p>
+                    <p class="evento-desc">Competencia de velocidad pura contra reloj. Los mejores 4 tiempos pasan a la Gran Final.</p>
+                    <button class="btn-card disabled" disabled>Sala Llena</button>
+                </div>
+
+                <div class="evento-card featured-event">
+                    <div class="evento-header">
+                        <span class="status-badge open"><i class="fas fa-unlock"></i> INSCRIPCIONES ABIERTAS</span>
+                        <span class="cupos-badge"><i class="fas fa-users"></i> 10/16 Pilotos</span>
+                    </div>
+                    <h3>ApexDrive Sprint Cup - Edición Neón</h3>
+                    <p class="evento-meta"><i class="fas fa-calendar-alt"></i> Sábado, 18:00 HRS (LAN Local)</p>
+                    <p class="evento-desc">Manga eliminatoria de 10 vueltas. Premia la consistencia y la mejor vuelta rápida.</p>
+                    <button class="btn-card btn-inscribirse" data-torneo="Sprint Cup - Edición Neón">
+                        Inscribirse Ahora <i class="fas fa-pen-nib"></i>
+                    </button>
+                </div>
+
+                <div class="evento-card">
+                    <div class="evento-header">
+                        <span class="status-badge upcoming"><i class="fas fa-clock"></i> PRÓXIMAMENTE</span>
+                        <span class="cupos-badge"><i class="fas fa-users"></i> 0/16 Pilotos</span>
+                    </div>
+                    <h3>Torneo Nocturno Endurance</h3>
+                    <p class="evento-meta"><i class="fas fa-calendar-alt"></i> Próximo Mes</p>
+                    <p class="evento-desc">Carrera de resistencia con gestión de telemetría de batería LiPo en tiempo real.</p>
+                    <button class="btn-card btn-inscribirse" data-torneo="Torneo Nocturno Endurance">
+                        Pre-Registrarse <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="leaderboard-completo" id="leaderboard">
+            <h2 class="section-title">Leaderboard <span>Oficial E-Sports</span></h2>
+
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" data-filter="elo">Top Puntos ELO</button>
+                <button class="filter-btn" data-filter="tiempos">Mejores Tiempos por Vuelta</button>
+                <button class="filter-btn" data-filter="victorias">Más Victorias</button>
+            </div>
+
+            <div class="leaderboard-table-container">
+                <table class="hud-table">
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>PILOTO</th>
+                            <th>ESCUDERÍA / BOGOTÁ</th>
+                            <th>RÉCORD VUELTA</th>
+                            <th>VICTORIAS</th>
+                            <th>PUNTOS ELO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-leaderboard-body">
+                        <tr>
+                            <td><span class="podium-badge gold">01</span></td>
+                            <td><strong>CyberRacer_X</strong></td>
+                            <td>Redline Dynamics</td>
+                            <td class="time-highlight">34.215s</td>
+                            <td>12</td>
+                            <td><strong>1,250 PTS</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="podium-badge silver">02</span></td>
+                            <td><strong>ApexKitten</strong></td>
+                            <td>Ghost Racing</td>
+                            <td class="time-highlight">34.890s</td>
+                            <td>9</td>
+                            <td><strong>1,180 PTS</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="podium-badge bronze">03</span></td>
+                            <td><strong>Vortex_JP</strong></td>
+                            <td>Neón Drivers</td>
+                            <td class="time-highlight">35.012s</td>
+                            <td>7</td>
+                            <td><strong>1,090 PTS</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span>04</span></td>
+                            <td><strong>DriftKing99</strong></td>
+                            <td>Apex Factory</td>
+                            <td class="time-highlight">35.400s</td>
+                            <td>5</td>
+                            <td><strong>980 PTS</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span>05</span></td>
+                            <td><strong>TelemetryPro</strong></td>
+                            <td>Independent</td>
+                            <td class="time-highlight">35.810s</td>
+                            <td>3</td>
+                            <td><strong>920 PTS</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+<section id="pistas" class="circuits-section">
+  <div class="container">
+    <div class="section-title-container">
+      <span class="hud-subtitle">// SHOWCASE DE CIRCUITOS</span>
+      <h2 class="section-title">TRAZADOS Y ESPECIFICACIONES TÉCNICAS</h2>
+      <p class="section-description">
+        Analiza la geometría de pista, zonas de frenada y métricas clave de telemetría antes de competir.
+      </p>
+    </div>
+
+    <div class="circuits-grid">
+
+      <article class="circuit-card">
+        <div class="circuit-card-header">
+          <span class="circuit-id">TRK-01</span>
+          <span class="circuit-badge diff-low">DIFICULTAD: BAJA</span>
+        </div>
+
+        <div class="circuit-sketch-container">
+          <svg class="circuit-sketch-svg" viewBox="0 0 200 100">
+            <path class="track-line" d="M 40,20 L 160,20 A 30,30 0 0,1 160,80 L 110,80 L 100,65 L 90,80 L 40,80 A 30,30 0 0,1 40,20 Z" />
+            <line x1="100" y1="15" x2="100" y2="25" class="start-line" />
+          </svg>
+        </div>
+
+        <h3 class="circuit-name">Apex Speed-Ring</h3>
+        <p class="circuit-geometry"><strong>Geometría:</strong> Óvalo con chicana en "S".</p>
+        <p class="circuit-desc">
+          Óvalo de alta velocidad interrumpido por una chicana técnica para probar frenada y aceleración.
+        </p>
+        <div class="circuit-footer">
+          <span class="telemetry-focus">
+            <i class="fas fa-microchip"></i> Telemetría: V-Max y estabilidad en apoyo.
+          </span>
+        </div>
+      </article>
+
+      <article class="circuit-card">
+        <div class="circuit-card-header">
+          <span class="circuit-id">TRK-02</span>
+          <span class="circuit-badge diff-high">DIFICULTAD: ALTA</span>
+        </div>
+
+        <div class="circuit-sketch-container">
+          <svg class="circuit-sketch-svg" viewBox="0 0 200 100">
+            <path class="track-line" d="M 20,20 C 180,10 190,90 120,85 C 60,80 70,35 120,40 C 150,42 145,65 110,65" />
+            <line x1="20" y1="12" x2="20" y2="28" class="start-line" />
+          </svg>
+        </div>
+
+        <h3 class="circuit-name">Helix Core</h3>
+        <p class="circuit-geometry"><strong>Geometría:</strong> Espiral helicoidal descendente.</p>
+        <p class="circuit-desc">
+          Trazado en caracol de radio decreciente que exige control milimétrico del acelerador.
+        </p>
+        <div class="circuit-footer">
+          <span class="telemetry-focus">
+            <i class="fas fa-microchip"></i> Telemetría: Control de tracción (TCS).
+          </span>
+        </div>
+      </article>
+
+      <article class="circuit-card">
+        <div class="circuit-card-header">
+          <span class="circuit-id">TRK-03</span>
+          <span class="circuit-badge diff-expert">DIFICULTAD: EXPERTO</span>
+        </div>
+
+        <div class="circuit-sketch-container">
+          <svg class="circuit-sketch-svg" viewBox="0 0 200 100">
+            <path class="track-line" d="M 20,80 C 40,20 60,80 80,20 C 100,80 120,20 150,20 A 25,25 0 0,1 150,70 L 20,70" />
+            <line x1="20" y1="62" x2="20" y2="78" class="start-line" />
+          </svg>
+        </div>
+
+        <h3 class="circuit-name">SnakeBite Drift Zone</h3>
+        <p class="circuit-geometry"><strong>Geometría:</strong> Serpentina en "S" y horquilla ciega de 180°.</p>
+        <p class="circuit-desc">
+          Secuencia fluida de chicanes y giro cerrado ideal para derrapes y adelantamientos.
+        </p>
+        <div class="circuit-footer">
+          <span class="telemetry-focus">
+            <i class="fas fa-microchip"></i> Telemetría: Ángulo de derrape (Drift Angle).
+          </span>
+        </div>
+      </article>
+
+      <article class="circuit-card">
+        <div class="circuit-card-header">
+          <span class="circuit-id">TRK-04</span>
+          <span class="circuit-badge diff-mid">DIFICULTAD: MEDIA</span>
+        </div>
+
+        <div class="circuit-sketch-container">
+          <svg class="circuit-sketch-svg" viewBox="0 0 200 100">
+            <path class="track-line" d="M 30,20 L 170,20 L 170,80 L 110,80 L 110,50 L 30,50 Z" />
+            <line x1="30" y1="12" x2="30" y2="28" class="start-line" />
+          </svg>
+        </div>
+
+        <h3 class="circuit-name">The Grid / Monolito 90°</h3>
+        <p class="circuit-geometry"><strong>Geometría:</strong> Trazado urbano angular en "L".</p>
+        <p class="circuit-desc">
+          Giros ortogonales de 90° que requieren apuradas de frenada precisas entre muros.
+        </p>
+        <div class="circuit-footer">
+          <span class="telemetry-focus">
+            <i class="fas fa-microchip"></i> Telemetría: Par motor instantáneo (Torque).
+          </span>
+        </div>
+      </article>
+
+      <article class="circuit-card">
+        <div class="circuit-card-header">
+          <span class="circuit-id">TRK-05</span>
+          <span class="circuit-badge diff-mid">DIFICULTAD: MEDIA</span>
+        </div>
+
+        <div class="circuit-sketch-container">
+          <svg class="circuit-sketch-svg" viewBox="0 0 200 100">
+            <path class="track-line" d="M 50,50 C 10,10 10,90 50,50 C 90,10 180,10 150,50 C 120,90 90,90 50,50 Z" />
+            <line x1="50" y1="40" x2="50" y2="60" class="start-line" />
+          </svg>
+        </div>
+
+        <h3 class="circuit-name">Infinity Loop</h3>
+        <p class="circuit-geometry"><strong>Geometría:</strong> Figura simétrica en ocho (8).</p>
+        <p class="circuit-desc">
+          Circuito de flujo continuo con paso elevado, diseñado para duelos en carril simétrico.
+        </p>
+        <div class="circuit-footer">
+          <span class="telemetry-focus">
+            <i class="fas fa-microchip"></i> Telemetría: Inercia lateral y ritmo de vuelta.
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+        <section class="vod-section" id="vod-player">
+            <h2 class="section-title">Repeticiones VOD <span>& Telemetría Log</span></h2>
+            <p class="section-subtitle">Analiza las mejores carreras pasadas con superposición de datos de ingeniería.</p>
+
+            <div class="vod-container">
+                <div class="vod-screen-box">
+                    <div class="vod-placeholder">
+                        <i class="fas fa-play-circle vod-play-icon"></i>
+                        <p class="vod-status-text">CARRERA RECIENTE: GRAND PRIX BOGOTÁ - MANGA FINAL</p>
+                    </div>
+
+                    <div class="vod-telemetry-overlay">
+                        <div class="hud-stat">
+                            <span class="hud-label">VELOCIDAD</span>
+                            <span class="hud-val" id="vod-speed">42.8 KM/H</span>
+                        </div>
+                        <div class="hud-stat">
+                            <span class="hud-label">PWM THROTTLE</span>
+                            <span class="hud-val" id="vod-throttle">88%</span>
+                        </div>
+                        <div class="hud-stat">
+                            <span class="hud-label">CAMARA ACTIVA</span>
+                            <span class="hud-val" id="vod-cam-label">CAM 1 - FPV PILOTO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vod-controls-panel">
+                    <h3>Selector de Transmisión</h3>
+                    <p>Selecciona la perspectiva FPV o la vista panorámica del circuito LAN:</p>
+                    
+                    <div class="cam-selector-buttons">
+                        <button class="btn-cam active" id="btn-cam-fpv">
+                            <i class="fas fa-video"></i> Vista FPV Ganador (On-Board)
+                        </button>
+                        <button class="btn-cam" id="btn-cam-circuit">
+                            <i class="fas fa-eye"></i> Vista Panorámica Pista
+                        </button>
+                    </div>
+
+                    <div class="vod-meta-info">
+                        <h4>Métricas de la Carrera:</h4>
+                        <ul>
+                            <li><strong>Piloto Ganador:</strong> CyberRacer_X</li>
+                            <li><strong>Chasis:</strong> ApexDrive Zero-1 (PETG Spec A)</li>
+                            <li><strong>Tiempo de Carrera:</strong> 05m : 42s</li>
+                            <li><strong>Latencia promedio WebRTC:</strong> 14ms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal-overlay" id="modal-inscripcion">
+        <div class="modal-card">
+            <button class="modal-close" id="btn-cerrar-modal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fas fa-trophy"></i> Registro de Piloto</h3>
+                <p id="modal-torneo-nombre">Torneo Seleccionado</p>
+            </div>
+            <form id="form-registro-piloto" class="hud-form">
+                <div class="form-group">
+                    <label for="piloto-nick"><i class="fas fa-user-ninja"></i> Nick / Gamertag Piloto:</label>
+                    <input type="text" id="piloto-nick" placeholder="Ej. CyberRacer_X" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="piloto-nombre"><i class="fas fa-id-card"></i> Nombre Completo:</label>
+                    <input type="text" id="piloto-nombre" placeholder="Nombre y Apellidos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="piloto-email"><i class="fas fa-envelope"></i> Correo Electrónico:</label>
+                    <input type="email" id="piloto-email" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="piloto-tel"><i class="fas fa-phone"></i> Teléfono / WhatsApp:</label>
+                    <input type="tel" id="piloto-tel" placeholder="+57 300 000 0000" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirmar Registro <i class="fas fa-check-circle"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <button class="boton-tema" id="interruptor" aria-label="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+<footer class="footer-hud">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="logo-main">ApexDrive</span> <span class="logo-sub">Core</span>
+            <p>Plataforma de E-Sports Físicos & Teleoperación de Alto Rendimiento.</p>
+        </div>
+        <div class="footer-status">
+            <span class="pulse-dot"></span> SERVIDOR BOGOTÁ: <strong>CONECTADO (4ms)</strong>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 ApexDrive Core. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+    <script src="/js/main.js"></script>
+    <div class="modal-overlay" id="modal-inscripcion" aria-hidden="true">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-id-card"></i> REGISTRO DE PILOTO / TELEOPERADOR</h3>
+            <button class="modal-close" id="btn-cerrar-modal" aria-label="Cerrar modal">&times;</button>
+        </div>
+
+        <form id="form-registro-torneo" class="modal-body">
+            <div class="form-group">
+                <label for="pilot-nick"><i class="fas fa-user-ninja"></i> Nickname de Piloto</label>
+                <input type="text" id="pilot-nick" placeholder="Ej: CyberRacer_99" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pilot-team"><i class="fas fa-users-cog"></i> Escudería / Equipo</label>
+                <input type="text" id="pilot-team" placeholder="Ej: Redline Dynamics (Opcional)">
+            </div>
+
+            <div class="form-group">
+                <label for="torneo-select"><i class="fas fa-trophy"></i> Torneo a Inscribirse</label>
+                <select id="torneo-select" required>
+                    <option value="" disabled selected>Selecciona un torneo activo...</option>
+                    <option value="apex-lan-cup">Apex Core LAN Cup #1 (Circuito Asfalto)</option>
+                    <option value="telemetry-sprint">Telemetry Sprint Series (FPV Pro)</option>
+                    <option value="rookie-championship">Rookie Night Championship</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category-select"><i class="fas fa-tachometer-alt"></i> Categoria de Chasis</label>
+                <select id="category-select" required>
+                    <option value="zero-1">ApexDrive Zero-1 (Estandarizado)</option>
+                    <option value="fpv-custom">FPV Custom Spec</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btn-cancelar-modal">Cancelar</button>
+                <button type="submit" class="btn-cta-submit"><i class="fas fa-paper-plane"></i> Confirmar Telemetría e Inscripción</button>
+            </div>
+        </form>
+
+        <div id="modal-feedback" class="modal-feedback hidden">
+            <i class="fas fa-check-circle"></i>
+            <p id="feedback-text">¡Inscripción confirmada! Telemetría vinculada al servidor central.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

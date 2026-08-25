@@ -1,0 +1,358 @@
+/* Variables Oficiales de ApexDrive Core */
+:root {
+  --bg-primary: rgb(12, 12, 15);       /* Negro profundo base */
+  --bg-secondary: rgb(28, 28, 32);     /* Gris técnico para tarjetas y paneles */
+  --accent-neon: rgb(215, 15, 35);     /* Rojo neón principal */
+  --shadow-glow: rgb(130, 0, 15);      /* Resplandor rojo */
+  --text-main: rgb(240, 240, 242);     /* Texto principal */
+  --text-muted: rgb(160, 160, 165);    /* Texto secundario */
+}
+
+/* Layout Principal */
+.live-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-primary);
+}
+
+.live-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+}
+
+.pulse-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent-neon);
+  box-shadow: 0 0 12px var(--accent-neon);
+  animation: neonPulse 1.8s infinite alternate;
+}
+
+.pulse-dot.offline {
+  background-color: var(--text-muted);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes neonPulse {
+  0% { opacity: 0.5; box-shadow: 0 0 5px var(--accent-neon); }
+  100% { opacity: 1; box-shadow: 0 0 15px var(--accent-neon); }
+}
+
+/* Reproductor de Transmisión Stream */
+.stream-wrapper {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-neon);
+  box-shadow: 0 0 20px rgba(130, 0, 15, 0.4);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.video-container, .standby-container {
+  width: 100%;
+  height: 100%;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* Pantalla Inactiva / Standby */
+.standby-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  text-align: center;
+}
+
+.glitch-box {
+  border: 1px dashed rgba(215, 15, 35, 0.5);
+  padding: 2.5rem;
+  background: rgba(12, 12, 15, 0.85);
+  box-shadow: 0 0 25px var(--shadow-glow);
+}
+
+.glitch-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  color: var(--accent-neon);
+  text-shadow: 0 0 10px var(--shadow-glow);
+  margin-bottom: 0.5rem;
+}
+
+.standby-container p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Overlay HUD Tactico */
+.hud-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  padding: 15px;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: var(--accent-neon);
+  z-index: 10;
+}
+
+.hud-top-left { position: absolute; top: 15px; left: 15px; }
+.hud-top-right { position: absolute; top: 15px; right: 15px; }
+.hud-bottom-left { position: absolute; bottom: 15px; left: 15px; }
+
+/* Telemetry Grid */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 968px) {
+  .telemetry-grid { grid-template-columns: 1fr; }
+}
+
+.telemetry-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(215, 15, 35, 0.3);
+  border-radius: 6px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-title {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  margin-top: 0;
+  border-bottom: 2px solid var(--accent-neon);
+  padding-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* Tabla de Posiciones Cyberpunk */
+.cyber-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.cyber-table th, .cyber-table td {
+  padding: 12px 10px;
+  text-align: left;
+}
+
+.cyber-table th {
+  color: var(--text-muted);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cyber-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease;
+}
+
+.cyber-table tbody tr:hover {
+  background: rgba(215, 15, 35, 0.1);
+}
+
+.pos-badge {
+  font-weight: bold;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent-neon);
+}
+
+.pos-1 { color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.5); } /* Oro */
+.pos-2 { color: #e0e0e0; } /* Plata */
+.pos-3 { color: #cd7f32; } /* Bronce */
+
+/* Botones con estilo Rojo Neón */
+.cyber-btn-small {
+  background: transparent;
+  border: 1px solid var(--accent-neon);
+  color: var(--accent-neon);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.cyber-btn-small:hover {
+  background: var(--accent-neon);
+  color: #fff;
+  box-shadow: 0 0 12px var(--shadow-glow);
+}
+
+/* ==========================================================================
+   TEMA CLARO // SECCIÓN EN VIVO (body.tema-claro)
+   ========================================================================== */
+
+/* 1. Contenedor Principal y Header de Transmisión */
+body.tema-claro .live-container {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+}
+
+body.tema-claro .status-indicator {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body.tema-claro .status-text {
+  color: var(--texto-principal);
+  font-weight: 700;
+}
+
+body.tema-claro .cyber-btn-small {
+  background-color: var(--bg-secundario);
+  color: var(--texto-principal);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+body.tema-claro .cyber-btn-small:hover {
+  background-color: var(--rojo-neon);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--rojo-glow);
+}
+
+/* 2. Marco del Reproductor y Superposición HUD */
+body.tema-claro .stream-wrapper {
+  background-color: #d8d8d8;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* HUD Overlay sobre el video */
+body.tema-claro .hud-overlay {
+  color: #ffffff; /* Se mantiene blanco o de alto contraste sobre el video */
+}
+
+body.tema-claro .hud-top-left,
+body.tema-claro .hud-top-right,
+body.tema-claro .hud-bottom-left {
+  background-color: rgba(18, 18, 22, 0.75); /* Fondo oscuro semitransparente para legibilidad sobre el video */
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--rojo-neon);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+body.tema-claro .hud-overlay span {
+  color: #ffffff;
+}
+
+body.tema-claro .hud-center-crosshair {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* 3. Pantalla de Standby / Sin Señal */
+body.tema-claro .standby-container {
+  background-color: #d0d0d6;
+}
+
+body.tema-claro .glitch-box {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--rojo-neon);
+  box-shadow: 0 0 15px rgba(195, 10, 28, 0.15);
+}
+
+body.tema-claro .glitch-text {
+  color: var(--texto-principal);
+  text-shadow: 2px 2px var(--rojo-neon);
+}
+
+body.tema-claro .standby-container p {
+  color: var(--texto-secundario);
+}
+
+body.tema-claro .radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(195, 10, 28, 0.25) 300deg,
+    var(--rojo-neon) 360deg
+  );
+}
+
+/* 4. Tarjetas de Telemetría (Mapa de Pista y Leaderboard) */
+body.tema-claro .telemetry-card {
+  background-color: var(--bg-secundario);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+body.tema-claro .card-title {
+  color: var(--texto-principal);
+  border-bottom: 2px solid var(--rojo-neon);
+}
+
+/* 5. SVG Mapa de Pista (Track Radar) */
+body.tema-claro .track-wrapper {
+  background-color: #e5e5e8;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Ajuste del trazado base de la pista en SVG para que no se pierda con fondo claro */
+body.tema-claro #circuitPath {
+  stroke: rgba(140, 145, 155, 0.7);
+}
+
+/* 6. Tabla Leaderboard Cyberpunk */
+body.tema-claro .cyber-table {
+  color: var(--texto-principal);
+}
+
+body.tema-claro .cyber-table thead tr {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-bottom: 2px solid var(--rojo-neon);
+}
+
+body.tema-claro .cyber-table th {
+  color: var(--texto-principal);
+  font-weight: 700;
+}
+
+body.tema-claro .cyber-table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+body.tema-claro .cyber-table tbody tr:hover {
+  background-color: rgba(195, 10, 28, 0.08);
+}
+
+body.tema-claro .cyber-table td {
+  color: var(--texto-principal);
+}

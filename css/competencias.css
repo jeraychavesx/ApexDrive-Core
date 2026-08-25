@@ -1,0 +1,848 @@
+/* ==========================================================================
+   PAGE: COMPETENCIAS - HERO & COUNTDOWN
+   ========================================================================== */
+.hero-competencias {
+    background: linear-gradient(180deg, rgba(12, 12, 15, 0.7) 0%, var(--bg-principal) 100%),
+                radial-gradient(circle at center, rgba(215, 15, 35, 0.15) 0%, transparent 70%);
+    padding: 60px 6% 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(215, 15, 35, 0.2);
+}
+
+.hero-comp-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--texto-principal);
+    margin: 15px 0 10px;
+}
+
+.hero-comp-content h1 span {
+    color: var(--rojo-neon);
+}
+
+.pulse-red {
+    background: rgba(215, 15, 35, 0.2);
+    border: 1px solid var(--rojo-neon);
+    color: var(--rojo-neon);
+    animation: pulseGlow 1.8s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 5px var(--rojo-glow); }
+    to { box-shadow: 0 0 20px var(--rojo-neon); }
+}
+
+/* CYBERPUNK COUNTDOWN */
+.countdown-hud {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--bg-secundario);
+    padding: 20px 30px;
+    border-radius: 8px;
+    border: 1px solid var(--rojo-neon);
+    margin-top: 30px;
+    box-shadow: 0 0 15px var(--rojo-glow);
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-block span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--texto-principal);
+}
+
+.time-block small {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.65rem;
+    color: var(--rojo-neon);
+    letter-spacing: 1px;
+}
+
+.colon {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--rojo-neon);
+}
+
+/* ==========================================================================
+   REGLAMENTO DEPORTIVO (RULEBOOK)
+   ========================================================================== */
+.rulebook-section {
+    padding: 70px 6%;
+    background-color: var(--bg-principal);
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.rule-card {
+    background: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    padding: 25px;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.rule-card:hover {
+    border-color: var(--rojo-neon);
+    transform: translateY(-4px);
+}
+
+.rule-icon {
+    font-size: 2rem;
+    color: var(--rojo-neon);
+    margin-bottom: 15px;
+}
+
+.rule-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.rule-card p {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+.highlight-card {
+    border: 1px solid var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.05);
+}
+
+/* ==========================================================================
+   PRÓXIMOS EVENTOS Y TORNEOS
+   ========================================================================== */
+.eventos-section {
+    padding: 70px 6%;
+    background-color: var(--bg-secundario);
+}
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.evento-card {
+    background: var(--bg-principal);
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.featured-event {
+    border-color: var(--rojo-neon);
+    box-shadow: 0 0 15px rgba(215, 15, 35, 0.15);
+}
+
+.evento-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.75rem;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+}
+
+.status-badge.live { background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid #00ff88; }
+.status-badge.open { background: rgba(215, 15, 35, 0.15); color: var(--rojo-neon); border: 1px solid var(--rojo-neon); }
+.status-badge.upcoming { background: rgba(160, 160, 165, 0.15); color: var(--texto-secundario); }
+
+.cupos-badge { color: var(--texto-secundario); }
+
+.evento-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.evento-meta {
+    font-size: 0.8rem;
+    color: var(--rojo-neon);
+    margin-bottom: 12px;
+}
+
+.evento-desc {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+.btn-card {
+    width: 100%;
+    padding: 12px;
+    background: var(--rojo-neon);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-card:hover:not(:disabled) {
+    box-shadow: 0 0 15px var(--rojo-neon);
+}
+
+.btn-card.disabled {
+    background: #4a4a5a;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   LEADERBOARD COMPLETO Y FILTROS
+   ========================================================================== */
+.leaderboard-completo {
+    padding: 70px 6%;
+    background-color: var(--bg-principal);
+}
+
+.leaderboard-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.3);
+    color: var(--texto-secundario);
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    border-color: var(--rojo-neon);
+    color: var(--texto-principal);
+    background: rgba(215, 15, 35, 0.1);
+}
+
+/* ==========================================================================
+   REPRODUCTOR VOD MULTIPANTALLA CON HUD OVERLAY
+   ========================================================================== */
+.vod-section {
+    padding: 70px 6%;
+    background-color: var(--bg-secundario);
+}
+
+.vod-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+.vod-screen-box {
+    position: relative;
+    background: #000;
+    border: 2px solid var(--rojo-neon);
+    border-radius: 8px;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(215, 15, 35, 0.2);
+}
+
+.vod-placeholder {
+    text-align: center;
+    color: var(--texto-secundario);
+}
+
+.vod-play-icon {
+    font-size: 4rem;
+    color: var(--rojo-neon);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.vod-play-icon:hover { transform: scale(1.1); }
+
+.vod-telemetry-overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(12, 12, 15, 0.85);
+    padding: 10px 15px;
+    border-radius: 4px;
+    border-left: 3px solid var(--rojo-neon);
+}
+
+.hud-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.hud-label {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.6rem;
+    color: var(--texto-secundario);
+}
+
+.hud-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.vod-controls-panel h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 10px;
+}
+
+.cam-selector-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.btn-cam {
+    padding: 12px;
+    background: var(--bg-principal);
+    border: 1px solid rgba(160, 160, 165, 0.3);
+    color: var(--texto-principal);
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cam.active, .btn-cam:hover {
+    border-color: var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.1);
+    color: var(--rojo-neon);
+}
+
+.vod-meta-info h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.vod-meta-info ul {
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+}
+
+.vod-meta-info li {
+    padding: 4px 0;
+}
+
+/* ==========================================================================
+   MODAL EMERGENTE DE INSCRIPCIÓN HUD
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: var(--bg-secundario);
+    border: 2px solid var(--rojo-neon);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 480px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 0 30px var(--rojo-glow);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--texto-principal);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.modal-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--rojo-neon);
+    font-size: 1.3rem;
+}
+
+.modal-header p {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+.hud-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.hud-form label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    color: var(--texto-principal);
+}
+
+.hud-form input {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-principal);
+    border: 1px solid rgba(160, 160, 165, 0.3);
+    color: var(--texto-principal);
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+}
+
+.hud-form input:focus {
+    outline: none;
+    border-color: var(--rojo-neon);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--rojo-neon);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Transición suave para el cambio de filas del Leaderboard */
+#tabla-leaderboard-body tr {
+    animation: fadeInRow 0.4s ease-in-out;
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ==========================================================================
+   ESTILOS MODAL CTA CYBERPUNK
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(12, 12, 15, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-container {
+    background-color: rgb(28, 28, 32);
+    border: 1px solid rgb(215, 15, 35);
+    box-shadow: 0 0 25px rgba(215, 15, 35, 0.3);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    padding: 25px;
+    color: rgb(240, 240, 242);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-container {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(215, 15, 35, 0.3);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    color: rgb(215, 15, 35);
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: rgb(160, 160, 165);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: rgb(215, 15, 35);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: rgb(160, 160, 165);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: rgb(12, 12, 15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: rgb(240, 240, 242);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: rgb(215, 15, 35);
+    box-shadow: 0 0 8px rgba(215, 15, 35, 0.4);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid rgb(160, 160, 165);
+    color: rgb(160, 160, 165);
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-cta-submit {
+    background: rgb(215, 15, 35);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(215, 15, 35, 0.4);
+}
+
+.btn-cta-submit:hover {
+    background: rgb(240, 30, 50);
+}
+
+.modal-feedback {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(0, 200, 80, 0.15);
+    border: 1px solid rgba(0, 200, 80, 0.5);
+    color: #00ff88;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.modal-feedback.hidden {
+    display: none;
+}
+
+/* ==========================================================================
+   ESTILOS SHOWCASE DE CIRCUITOS Y BOCETOS SVG
+   ========================================================================== */
+
+.circuits-section {
+  padding: 80px 20px;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+}
+
+.circuits-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Encabezados */
+.section-title-container {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hud-subtitle {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  color: var(--rojo-neon);
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: var(--texto-principal);
+}
+
+.section-description {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: var(--texto-secundario);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grid Adaptativo */
+.circuits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Tarjeta HUD del Circuito */
+.circuit-card {
+  background-color: var(--bg-secundario);
+  border: 1px solid rgba(215, 15, 35, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.circuit-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rojo-neon);
+  box-shadow: 0 8px 20px rgba(215, 15, 35, 0.25);
+}
+
+/* Header de la Tarjeta */
+.circuit-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.circuit-id {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rojo-neon);
+  background: rgba(215, 15, 35, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--rojo-neon);
+}
+
+/* Badges de Dificultad (Texto Plano y Limpio) */
+.circuit-badge {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.diff-low { color: #10b981; border: 1px solid #10b981; background: rgba(16, 185, 129, 0.08); }
+.diff-mid { color: #f59e0b; border: 1px solid #f59e0b; background: rgba(245, 158, 11, 0.08); }
+.diff-high { color: #ef4444; border: 1px solid #ef4444; background: rgba(239, 68, 68, 0.08); }
+.diff-expert { color: #a855f7; border: 1px solid #a855f7; background: rgba(168, 85, 247, 0.08); }
+
+/* Contenedor y Estilo del Mini Boceto SVG */
+.circuit-sketch-container {
+  width: 100%;
+  height: 110px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.circuit-sketch-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 90px;
+}
+
+/* Línea del Trazado */
+.track-line {
+  fill: none;
+  stroke: var(--rojo-neon);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0px 0px 4px var(--rojo-neon));
+}
+
+/* Línea de Meta */
+.start-line {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 2;
+}
+
+/* Textos de la Tarjeta */
+.circuit-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--texto-principal);
+}
+
+.circuit-geometry {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  color: var(--texto-principal);
+  margin-bottom: 10px;
+}
+
+.circuit-geometry strong {
+  color: var(--rojo-neon);
+}
+
+.circuit-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+/* Footer / Telemetría */
+.circuit-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.telemetry-focus {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.telemetry-focus i {
+  color: var(--rojo-neon);
+}
+
+/* Compatibilidad con Tema Claro */
+body.light-theme .circuit-sketch-container {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .start-line {
+  stroke: #1a1a1a;
+}
+
+/* Agrega esto a tu CSS */
+.track-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 2s ease-in-out;
+}
+
+.track-line.animate-track {
+  stroke-dashoffset: 0;
+}
+
+
