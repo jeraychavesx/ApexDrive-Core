@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ApexDrive Core - Live Telemetry & FPV</title>
   <link rel="stylesheet" href="css/live.css">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="icon" href="/assets/img/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
 
     <div class="track-container">
       <div class="car-wrapper" id="carWrapper">
-        <img src="/assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
+        <img src="assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
       </div>
       <div class="track-baseline"></div>
     </div>
@@ -51,27 +51,33 @@
 <header>
 <nav class="navbar" aria-label="Navegación principal">
     <!-- ESPACIO EXCLUSIVO PARA EL LOGO -->
-    <a href="/" class="logo-area">
+    <a href="index.html" class="logo-area">
         <div class="logo-image-space">
-            <img src="/assets/img/logo.png" alt="Logo de la marca">
+            <img src="assets/img/logo.png" alt="Logo de la marca">
         </div>
         <div class="logo-text">
             <span class="logo-main">ApexDrive</span>
             <span class="logo-sub">Core</span>
         </div>
     </a>
+    
+    <!-- Botón Menú Hamburguesa para Móvil -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+    </button>
+
     <!-- MENÚ ÚNICO DE NAVEGACIÓN -->
-    <ul class="nav-menu">
+    <ul class="nav-menu" id="navMenu">
         <li class="nav-item has-dropdown">
             <a href="index.html" class="nav-link" aria-haspopup="true" aria-expanded="false">
                 Home <i class="fa-solid fa-chevron-down dropdown-icon"></i>
             </a>
             <ul class="dropdown-menu">
-                <li><a href="/index.html#caracteristicas" class="dropdown-link">Características</a></li>
-                <li><a href="/index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
-                <li><a href="/index.html#ranking" class="dropdown-link">Ranking</a></li>
-                <li><a href="/index.html#equipo" class="dropdown-link">Equipo</a></li>
-                <li><a href="/index.html#contacto" class="dropdown-link">Contacto</a></li>
+                <li><a href="index.html#caracteristicas" class="dropdown-link">Características</a></li>
+                <li><a href="index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
+                <li><a href="index.html#ranking" class="dropdown-link">Ranking</a></li>
+                <li><a href="index.html#equipo" class="dropdown-link">Equipo</a></li>
+                <li><a href="index.html#contacto" class="dropdown-link">Contacto</a></li>
             </ul>
         </li>
         <li class="nav-item has-dropdown">
@@ -79,10 +85,10 @@
                 Competencias <i class="fa-solid fa-chevron-down dropdown-icon"></i>
             </a>
             <ul class="dropdown-menu">
-                <li><a href="/competencias.html#reglamento" class="dropdown-link">Rulebook</a></li>
-                <li><a href="/competencias.html#proximos-eventos" class="dropdown-link">Torneos</a></li>
-                <li><a href="/competencias.html#leaderboard" class="dropdown-link">Leaderboard</a></li>                    
-                <li><a href="/competencias.html#vod-player" class="dropdown-link">Telemetría VOD</a></li>
+                <li><a href="competencias.html#reglamento" class="dropdown-link">Rulebook</a></li>
+                <li><a href="competencias.html#proximos-eventos" class="dropdown-link">Torneos</a></li>
+                <li><a href="competencias.html#leaderboard" class="dropdown-link">Leaderboard</a></li>                    
+                <li><a href="competencias.html#vod-player" class="dropdown-link">Telemetría VOD</a></li>
             </ul>
         </li>
         <li class="nav-item has-dropdown">
@@ -90,14 +96,14 @@
                 En Vivo <i class="fa-solid fa-chevron-down dropdown-icon"></i>
             </a>
             <ul class="dropdown-menu">
-                <li><a href="/en-vivo.html#inicio" class="dropdown-link">Transmisión </a></li>
-                <li><a href="/en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
+                <li><a href="en-vivo.html#inicio" class="dropdown-link">Transmisión </a></li>
+                <li><a href="en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
             </ul>
         </li>
     </ul>
     <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
     <div class="nav-actions">
-        <a href="/index.html#cta" class="btn-cta">Empezar</a>
+        <a href="#" class="btn-cta" id="openLoginBtn">Acceder</a>
     </div>
 </nav>
 <div class="spacer"></div>
@@ -182,7 +188,33 @@
     <button class="boton-tema" id="interruptor" aria-label="Cambiar tema">
         <i class="fas fa-moon"></i>
     </button>
-  <script src="/js/main.js"></script>
+  <!-- MODAL DE LOGIN -->
+  <div class="login-modal-overlay" id="loginModal">
+      <div class="login-modal-card">
+          <button class="login-close" id="closeLoginBtn"><i class="fas fa-times"></i></button>
+          <div class="login-header">
+              <h2>ACCESO APEX</h2>
+              <p>INGRESA TUS CREDENCIALES DE PILOTO</p>
+          </div>
+          <form class="login-form" id="loginForm">
+              <div class="form-group">
+                  <label for="login-email">Correo Electrónico</label>
+                  <input type="email" id="login-email" placeholder="piloto@apexdrive.com" required>
+              </div>
+              <div class="form-group">
+                  <label for="login-pass">Contraseña de Enlace</label>
+                  <input type="password" id="login-pass" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn-login-submit">INICIAR SESIÓN</button>
+          </form>
+          <div class="login-divider">O CONECTAR CON</div>
+          <button class="btn-google-login" id="googleLoginBtn">
+              <i class="fab fa-google"></i> Continuar con Google
+          </button>
+      </div>
+  </div>
+
+  <script src="js/main.js"></script>
   <script src="js/live-telemetry.js"></script>
 </body>
 </html>
