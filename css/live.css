@@ -16,6 +16,8 @@
   color: var(--text-main);
   font-family: 'Montserrat', sans-serif;
   background-color: var(--bg-primary);
+  background-image: var(--bg-pattern-svg);
+  background-size: 200px 200px;
 }
 
 .live-header {
@@ -224,9 +226,9 @@ body.tema-claro .live-container {
 }
 
 body.tema-claro .status-indicator {
-  background-color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 body.tema-claro .status-text {
@@ -235,22 +237,22 @@ body.tema-claro .status-text {
 }
 
 body.tema-claro .cyber-btn-small {
-  background-color: var(--bg-secundario);
-  color: var(--texto-principal);
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+  color: var(--rojo-neon);
+  border: 1px solid var(--rojo-neon);
 }
 
 body.tema-claro .cyber-btn-small:hover {
   background-color: var(--rojo-neon);
   color: #ffffff;
-  box-shadow: 0 0 12px var(--rojo-glow);
+  box-shadow: 0 4px 12px var(--rojo-glow);
 }
 
 /* 2. Marco del Reproductor y Superposición HUD */
 body.tema-claro .stream-wrapper {
-  background-color: #d8d8d8;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  background-color: #e2e8f0;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
 /* HUD Overlay sobre el video */
@@ -308,25 +310,25 @@ body.tema-claro .radar-sweep {
 /* 4. Tarjetas de Telemetría (Mapa de Pista y Leaderboard) */
 body.tema-claro .telemetry-card {
   background-color: var(--bg-secundario);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 8px 20px rgba(215, 15, 35, 0.04);
 }
 
 body.tema-claro .card-title {
   color: var(--texto-principal);
-  border-bottom: 2px solid var(--rojo-neon);
+  border-bottom: 2px solid var(--border-dark);
 }
 
 /* 5. SVG Mapa de Pista (Track Radar) */
 body.tema-claro .track-wrapper {
-  background-color: #e5e5e8;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  border: 1px solid var(--border-card);
   border-radius: 4px;
 }
 
 /* Ajuste del trazado base de la pista en SVG para que no se pierda con fondo claro */
 body.tema-claro #circuitPath {
-  stroke: rgba(140, 145, 155, 0.7);
+  stroke: rgba(215, 15, 35, 0.15);
 }
 
 /* 6. Tabla Leaderboard Cyberpunk */
@@ -335,8 +337,8 @@ body.tema-claro .cyber-table {
 }
 
 body.tema-claro .cyber-table thead tr {
-  background-color: rgba(0, 0, 0, 0.06);
-  border-bottom: 2px solid var(--rojo-neon);
+  background-color: var(--accent-soft);
+  border-bottom: 2px solid var(--border-dark);
 }
 
 body.tema-claro .cyber-table th {
@@ -345,14 +347,35 @@ body.tema-claro .cyber-table th {
 }
 
 body.tema-claro .cyber-table tbody tr {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--border-card);
   transition: background-color 0.2s ease;
 }
 
 body.tema-claro .cyber-table tbody tr:hover {
-  background-color: rgba(195, 10, 28, 0.08);
+  background-color: rgba(215, 15, 35, 0.05);
 }
 
 body.tema-claro .cyber-table td {
   color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   RESPONSIVE - LIVE FPV
+   ========================================================================== */
+@media (max-width: 768px) {
+    .live-container { padding: 1rem; }
+    .stream-wrapper { height: 250px; margin-bottom: 1rem; }
+    .hud-overlay { font-size: 0.6rem; padding: 8px; }
+    .status-indicator { font-size: 0.75rem; gap: 8px; }
+    .telemetry-grid { gap: 1rem; }
+    .card-title { font-size: 0.9rem; padding-bottom: 8px; }
+    .cyber-table th, .cyber-table td { padding: 8px 5px; font-size: 0.7rem; }
+    .cyber-table th:nth-child(3), .cyber-table td:nth-child(3) { display: none; } /* Ocultar columna carro */
+}
+
+@media (max-width: 480px) {
+    .stream-wrapper { height: 180px; }
+    .glitch-text { font-size: 1.2rem; }
+    .hud-top-right, .hud-bottom-left { display: none; } /* Simplificar HUD en móviles muy pequeños */
+    .cyber-btn-small { padding: 5px 10px; font-size: 0.65rem; }
 }
