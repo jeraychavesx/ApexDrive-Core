@@ -576,3 +576,107 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }, updateInterval);
 });
+
+// ==========================================================================
+// CONTROLADOR DEL MODAL DE LOGIN (GLOBAL)
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const loginModal = document.getElementById('loginModal');
+    const openLoginBtn = document.getElementById('openLoginBtn');
+    const closeLoginBtn = document.getElementById('closeLoginBtn');
+    const loginForm = document.getElementById('loginForm');
+    const googleLoginBtn = document.getElementById('googleLoginBtn');
+
+    if (openLoginBtn && loginModal) {
+        // Abrir modal
+        openLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Bloquear scroll
+        });
+
+        // Cerrar modal (botón X)
+        if (closeLoginBtn) {
+            closeLoginBtn.addEventListener('click', () => {
+                loginModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Cerrar al hacer clic fuera del card
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Simulación de Login Estándar
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                alert(`[SISTEMA APEX]: Enlazando telemetría para el piloto ${email}... Acceso concedido.`);
+                loginModal.classList.remove('active');
+                document.body.style.overflow = '';
+                loginForm.reset();
+            });
+        }
+
+        // Simulación de Login Google
+        if (googleLoginBtn) {
+            googleLoginBtn.addEventListener('click', () => {
+                alert('[SISTEMA APEX]: Redirigiendo a servicios de autenticación de Google...');
+                setTimeout(() => {
+                    alert('[SISTEMA APEX]: Conexión exitosa. Bienvenido, Piloto.');
+                    loginModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }, 1000);
+            });
+        }
+    }
+});
+
+// ==========================================================================
+// CONTROLADOR DEL MENÚ HAMBURGUESA MÓVIL
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (mobileMenuBtn && navMenu) {
+        // Alternar Menú
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        // Manejo de desplegables en móvil
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    const parent = link.parentElement;
+                    if (parent.classList.contains('has-dropdown')) {
+                        e.preventDefault();
+                        parent.classList.toggle('mobile-dropdown-active');
+                    }
+                }
+            });
+        });
+
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuBtn.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon) icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+    }
+});
