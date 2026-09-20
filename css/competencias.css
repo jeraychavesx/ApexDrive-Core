@@ -3,7 +3,9 @@
    ========================================================================== */
 .hero-competencias {
     background: linear-gradient(180deg, rgba(12, 12, 15, 0.7) 0%, var(--bg-principal) 100%),
-                radial-gradient(circle at center, rgba(215, 15, 35, 0.15) 0%, transparent 70%);
+                radial-gradient(circle at center, rgba(215, 15, 35, 0.15) 0%, transparent 70%),
+                var(--bg-pattern-svg);
+    background-size: auto, auto, 200px 200px;
     padding: 60px 6% 40px;
     text-align: center;
     border-bottom: 1px solid rgba(215, 15, 35, 0.2);
@@ -845,4 +847,132 @@ body.light-theme .start-line {
   stroke-dashoffset: 0;
 }
 
+
+
+/* ==========================================================================
+   TEMA CLARO - COMPETENCIAS (AESTHETIC REDESIGN V2)
+   ========================================================================== */
+body.tema-claro .hero-competencias {
+    background: linear-gradient(180deg, var(--bg-principal) 0%, #ffffff 100%);
+    border-bottom: 2px solid var(--border-card);
+}
+
+body.tema-claro .hero-comp-content h1 {
+    color: var(--texto-principal);
+}
+
+body.tema-claro .countdown-hud {
+    background: var(--bg-secundario);
+    border: 2px solid var(--border-dark);
+    box-shadow: 0 8px 30px rgba(215, 15, 35, 0.08);
+}
+
+body.tema-claro .time-block span {
+    color: var(--texto-principal);
+}
+
+body.tema-claro .rule-card, 
+body.tema-claro .evento-card,
+body.tema-claro .vod-controls-panel .btn-cam,
+body.tema-claro .circuit-card {
+    background: var(--bg-secundario);
+    border: 1px solid var(--border-card);
+    color: var(--texto-principal);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+body.tema-claro .rule-card:hover, 
+body.tema-claro .evento-card:hover {
+    border-color: var(--border-dark);
+    background: #ffffff;
+    transform: translateY(-5px);
+}
+
+body.tema-claro .rule-card p,
+body.tema-claro .evento-desc,
+body.tema-claro .circuit-desc {
+    color: var(--texto-secundario);
+}
+
+body.tema-claro .eventos-section,
+body.tema-claro .vod-section {
+    background-color: var(--accent-soft);
+}
+
+body.tema-claro .vod-telemetry-overlay {
+    background: rgba(255, 250, 250, 0.98);
+    border: 1px solid var(--border-card);
+    border-left: 4px solid var(--rojo-neon);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.tema-claro .filter-btn {
+    background: var(--bg-secundario);
+    border: 1px solid var(--border-card);
+    color: var(--texto-secundario);
+}
+
+body.tema-claro .filter-btn.active, 
+body.tema-claro .filter-btn:hover {
+    background: var(--rojo-neon);
+    color: #ffffff;
+    border-color: var(--rojo-neon);
+}
+
+body.tema-claro .modal-card,
+body.tema-claro .modal-container,
+body.tema-claro .login-modal-card {
+    background: #ffffff;
+    color: var(--texto-principal);
+    border: 2px solid var(--rojo-neon);
+    box-shadow: 0 15px 50px rgba(215, 15, 35, 0.15);
+}
+
+body.tema-claro .hud-form input,
+body.tema-claro .form-group input,
+body.tema-claro .form-group select {
+    background: var(--bg-secundario);
+    border: 1px solid var(--border-card);
+    color: var(--texto-principal);
+}
+
+body.tema-claro .hud-form input:focus,
+body.tema-claro .form-group input:focus {
+    border-color: var(--border-dark);
+    box-shadow: 0 0 0 3px var(--rojo-glow);
+}
+
+body.tema-claro .podium-badge {
+    background: var(--accent-soft);
+    border: 1px solid var(--border-card);
+}
+
+body.tema-claro .podium-badge.gold { background: #fff9db; border-color: #fcc419; color: #856404; }
+body.tema-claro .podium-badge.silver { background: #f1f3f5; border-color: #ced4da; color: #495057; }
+body.tema-claro .podium-badge.bronze { background: #fff4e6; border-color: #ffd8a8; color: #d9480f; }
+
+/* ==========================================================================
+   RESPONSIVE - COMPETENCIAS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-comp-content h1 { font-size: 1.8rem; }
+    .countdown-hud { 
+        padding: 15px; 
+        gap: 8px; 
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    .time-block span { font-size: 1.5rem; }
+    .leaderboard-filters { gap: 8px; }
+    .filter-btn { padding: 8px 12px; font-size: 0.75rem; }
+    .hud-table th:nth-child(3), .hud-table td:nth-child(3) { display: none; } /* Ocultar escudería en móvil */
+    .circuits-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .hero-comp-content h1 { font-size: 1.4rem; }
+    .countdown-hud { gap: 5px; }
+    .time-block span { font-size: 1.2rem; }
+    .podium-badge { width: 25px; height: 25px; font-size: 0.7rem; }
+}
 
