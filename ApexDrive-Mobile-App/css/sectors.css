@@ -1,0 +1,377 @@
+/* ==========================================================================
+   MODULE 3: TELEMETRY GHOST & SECTOR COMPARATOR STYLES
+   ========================================================================== */
+
+.ghost-delta-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.circuit-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.circuit-id-pill {
+  background: var(--neon-red-soft);
+  border: 1px solid var(--neon-red);
+  color: var(--neon-red);
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.circuit-title-text {
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ghost-compare-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111116;
+  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-dark);
+}
+
+.compare-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-col.align-right {
+  align-items: flex-end;
+}
+
+.compare-mini-label {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.compare-time-val {
+  font-family: var(--font-hud);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.compare-time-val.purple-text {
+  color: var(--accent-purple);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.vs-delta-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.vs-tag {
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: var(--accent-yellow);
+}
+
+.delta-number {
+  font-family: var(--font-hud);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--accent-yellow);
+  margin-top: 1px;
+}
+
+/* SECTOR TILES S1, S2, S3 */
+.sectors-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sector-tile-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sector-tile-card.status-purple {
+  border-left: 4px solid var(--accent-purple);
+}
+
+.sector-tile-card.status-green {
+  border-left: 4px solid var(--accent-green);
+}
+
+.sector-tile-card.status-yellow {
+  border-left: 4px solid var(--accent-yellow);
+}
+
+.sector-tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sector-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sector-num-badge {
+  background-color: #22222a;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.sector-name-txt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.sector-status-pill {
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.status-purple .sector-status-pill {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+}
+
+.status-green .sector-status-pill {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.status-yellow .sector-status-pill {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.sector-times-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background-color: #111116;
+  border-radius: 4px;
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+.sector-time-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-time-col .col-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sector-time-col .col-value {
+  font-family: var(--font-hud);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.status-purple .sector-time-col .col-value.active-val {
+  color: var(--accent-purple);
+}
+
+.status-green .sector-time-col .col-value.active-val {
+  color: var(--accent-green);
+}
+
+.status-yellow .sector-time-col .col-value.active-val {
+  color: var(--accent-yellow);
+}
+
+/* SPEED COMPARISON BARS */
+.speed-curve-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.speed-bars-container {
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px 4px 6px 4px;
+  border-bottom: 1px solid var(--border-dark);
+  margin: 10px 0;
+}
+
+.speed-bar-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.dual-bars-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 80%;
+}
+
+.bar-pilot {
+  width: 6px;
+  background-color: var(--neon-red);
+  border-radius: 2px 2px 0 0;
+}
+
+.bar-ghost {
+  width: 6px;
+  background-color: var(--accent-purple);
+  border-radius: 2px 2px 0 0;
+}
+
+.step-dist-txt {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.speed-legend-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.legend-point {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.legend-point-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-point-dot.pilot-dot { background-color: var(--neon-red); }
+.legend-point-dot.ghost-dot { background-color: var(--accent-purple); }
+
+/* AI PROMO BANNER */
+.ai-coach-promo-banner {
+  background: rgba(0, 243, 255, 0.05);
+  border: 1px solid var(--border-cyan);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ai-coach-promo-banner:hover {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.ai-promo-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-bot-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--accent-cyan-soft);
+  border: 1px solid var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: 0.9rem;
+}
+
+.ai-promo-meta {
+  flex: 1;
+}
+
+.ai-promo-tag {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.ai-promo-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ai-impact-tag {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.ai-promo-desc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.ai-promo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  color: var(--accent-cyan);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
