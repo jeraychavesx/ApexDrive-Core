@@ -1,29 +1,36 @@
 /* Variables Globales de Diseño (Paleta de Ingeniería Dark) */
 :root {
     --bg-principal: rgb(12, 12, 15);
-    --bg-secundario: rgb(28, 28, 32);
+    --bg-secundario: rgb(24, 24, 28);
+    --bg-card: rgb(18, 18, 22);
     --rojo-neon: rgb(215, 15, 35);
     --rojo-glow: rgb(130, 0, 15);
+    --cyan-neon: #00f3ff;
+    --cyan-glow: rgba(0, 243, 255, 0.4);
+    --oro-podio: #fbbf24;
+    --verde-pista: #10b981;
     --texto-principal: rgb(240, 240, 242);
     --texto-secundario: rgb(160, 160, 165);
-    --bg-pattern-opacity: 0.08;
-    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23d70f23' stroke-width='0.8' stroke-opacity='0.08'%3E%3Cpath d='M20 20 L60 20 L80 40 L80 80 M140 20 L140 60 L120 80 L40 80 M20 140 L20 180 L60 180 M180 140 L180 100 L160 80'/%3E%3Ccircle cx='20' cy='20' r='2'/%3E%3Ccircle cx='140' cy='20' r='2'/%3E%3Ccircle cx='60' cy='180' r='2'/%3E%3Ccircle cx='180' cy='140' r='2'/%3E%3Ccircle cx='80' cy='80' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    --bg-pattern-opacity: 0.12;
+    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3C!-- Racetrack & Circuit Board Traces --%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.18' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.18'/%3E%3Cpath d='M40 100 L40 220 L80 260 L80 300' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.14'/%3E%3Cpath d='M280 60 L280 180 L240 220 L240 260' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.14'/%3E%3C!-- Racing Line Chicanes --%3E%3Cpath d='M100 160 Q160 120 220 160 T300 160' stroke='%2300f3ff' stroke-width='0.9' stroke-opacity='0.14' stroke-dasharray='6,6'/%3E%3Cpath d='M0 160 Q60 200 120 160' stroke='%2300f3ff' stroke-width='0.9' stroke-opacity='0.14' stroke-dasharray='6,6'/%3E%3C!-- Telemetry Nodes & Sensors --%3E%3Ccircle cx='100' cy='40' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='220' cy='80' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='160' cy='240' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='40' cy='220' r='3.2' fill='%2300f3ff' fill-opacity='0.28' stroke='%2300f3ff' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='280' cy='180' r='3.2' fill='%2300f3ff' fill-opacity='0.28' stroke='%2300f3ff' stroke-width='1' stroke-opacity='0.5'/%3E%3C!-- Corner Apex Crosshairs --%3E%3Cpath d='M135 75 L145 85 M135 85 L145 75' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.35'/%3E%3Cpath d='M255 35 L265 45 M255 45 L265 35' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.35'/%3E%3C!-- Grid Points --%3E%3Ccircle cx='80' cy='80' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='240' cy='160' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='160' cy='160' r='1.8' fill='%23d70f23' fill-opacity='0.35'/%3E%3Ccircle cx='160' cy='80' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='160' cy='280' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Variables sobreescritas para que el Modo Claro funcione dinámicamente */
 body.tema-claro {
-    --bg-principal: #fef4f4; 
+    --bg-principal: #fbf5f5; 
     --bg-secundario: #ffffff; 
+    --bg-card: #ffffff;
     --border-card: #fca5a5; 
     --border-dark: #ef4444; 
     --texto-principal: #1f2937; 
     --texto-secundario: #4b5563; 
     --rojo-neon: #d70f23; 
     --rojo-glow: rgba(215, 15, 35, 0.15);
+    --cyan-neon: #0284c7;
     --accent-soft: #ffe4e6; 
     --nav-bg: #ffffff; 
-    --bg-pattern-opacity: 0.04;
-    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.05'%3E%3Cpath d='M20 20 L60 20 L80 40 L80 80 M140 20 L140 60 L120 80 L40 80 M20 140 L20 180 L60 180 M180 140 L180 100 L160 80'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='140' cy='20' r='3'/%3E%3Ccircle cx='60' cy='180' r='3'/%3E%3Ccircle cx='180' cy='140' r='3'/%3E%3Ccircle cx='80' cy='80' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    --bg-pattern-opacity: 0.06;
+    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.08' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.08'/%3E%3Ccircle cx='100' cy='40' r='3' fill='%23d70f23' fill-opacity='0.15' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.25'/%3E%3Ccircle cx='220' cy='80' r='3' fill='%23d70f23' fill-opacity='0.15' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * {
@@ -36,9 +43,11 @@ body.tema-claro {
 body {
     background-color: var(--bg-principal);
     background-image: 
-        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 2px),
+        radial-gradient(circle at 15% 15%, rgba(215, 15, 35, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 1px, transparent 1px, transparent 2px),
         var(--bg-pattern-svg);
-    background-size: 100% 2px, 200px 200px;
+    background-size: 100% 100%, 100% 100%, 100% 2px, 320px 320px;
     background-attachment: fixed;
     color: var(--texto-principal);
     font-family: 'Montserrat', sans-serif;
@@ -660,20 +669,101 @@ body.tema-claro .team-member.card-style {
 }
 
 /* Espacio e Interacción para las Fotografías */
+.member-avatar-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.member-avatar-container img,
 .team-member img { 
     width: 110px; 
     height: 110px; 
     border-radius: 50%; 
-    border: 2px solid rgba(255, 0, 0, 0.5); 
+    border: 2px solid rgba(215, 15, 35, 0.5); 
     object-fit: cover; 
-    margin-bottom: 20px; 
+    margin-bottom: 0; 
+    display: block;
     transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
+.team-member.card-style:hover .member-avatar-container img,
 .team-member.card-style:hover img {
     border: 3.5px solid var(--rojo-neon);
     border-color: var(--rojo-neon);
     transform: scale(1.05);
+}
+
+/* Indicador de Estado del Integrante (Online / Offline) */
+.member-status-badge {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.member-status-badge.status-offline {
+    background: rgba(24, 24, 30, 0.95);
+    border: 1px solid rgba(160, 160, 165, 0.4);
+    color: var(--texto-secundario);
+}
+
+.member-status-badge.status-online {
+    background: rgba(10, 30, 20, 0.95);
+    border: 1px solid rgba(16, 185, 129, 0.6);
+    color: #10b981;
+}
+
+.status-indicator-light {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.light-offline {
+    background-color: #6b7280;
+    box-shadow: 0 0 6px rgba(107, 114, 128, 0.6);
+    border: 1px solid #9ca3af;
+}
+
+.light-online {
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: neonPulse 1.8s infinite alternate;
+}
+
+/* Estado visual para Yeimmy Canchala Offline */
+.team-member.member-offline {
+    opacity: 0.88;
+    border-color: rgba(160, 160, 165, 0.15);
+}
+
+.team-member.member-offline .member-avatar-container img {
+    border-color: rgba(160, 160, 165, 0.4);
+    filter: grayscale(0.2);
+}
+
+.team-member.member-offline:hover {
+    opacity: 1;
+    border-color: rgba(160, 160, 165, 0.4);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.team-member.member-offline:hover .member-avatar-container img {
+    border-color: rgba(160, 160, 165, 0.6);
+    filter: grayscale(0);
 }
 
 .team-member h4 { 
@@ -1771,3 +1861,690 @@ body.tema-claro .led {
   background-color: rgba(0, 0, 0, 0.08);
   border-color: rgba(0, 0, 0, 0.1);
 }
+
+/* ==========================================================================
+   ELEMENTOS DE INTERFAZ GENERALES (HERO BUTTONS & NAV BADGES)
+   ========================================================================== */
+.hero-btn-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-secondary-hud {
+    background: rgba(28, 28, 32, 0.85);
+    border: 1px solid var(--rojo-neon);
+    color: var(--texto-principal);
+    padding: 14px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secondary-hud:hover {
+    background: var(--rojo-neon);
+    color: #fff;
+    box-shadow: 0 0 16px var(--rojo-glow);
+    transform: translateY(-2px);
+}
+
+.nav-badge-pill {
+    background: linear-gradient(135deg, var(--rojo-neon), #ff4d4d);
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    margin-left: 4px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   4. SECCIÓN PASAPORTE DE PILOTO WEB (FIA-APEX SUPERLICENSE)
+   ========================================================================== */
+.passport-web-section {
+    padding: 90px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.section-header-tag {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag-hud {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--rojo-neon);
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.passport-pilot-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.selector-lbl {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+    font-weight: 700;
+}
+
+.pilot-chips-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-chip-pilot {
+    background: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    color: var(--texto-secundario);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-chip-pilot:hover, .btn-chip-pilot.active {
+    background: rgba(215, 15, 35, 0.15);
+    border-color: var(--rojo-neon);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(215, 15, 35, 0.25);
+}
+
+/* Tarjeta Principal Cyberpunk de Pasaporte */
+.passport-card-cyber {
+    background: linear-gradient(135deg, rgba(24, 24, 28, 0.95) 0%, rgba(14, 14, 18, 0.98) 100%);
+    border: 1px solid rgba(215, 15, 35, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(215, 15, 35, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.passport-card-topbar {
+    background: rgba(10, 10, 14, 0.9);
+    border-bottom: 1px solid rgba(215, 15, 35, 0.3);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.license-org-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--cyan-neon);
+    letter-spacing: 1px;
+}
+
+.passport-id-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(215, 15, 35, 0.2);
+    border: 1px solid var(--rojo-neon);
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.passport-card-body {
+    display: grid;
+    grid-template-columns: 260px 1fr 220px;
+    gap: 25px;
+    padding: 25px;
+    align-items: stretch;
+}
+
+@media (max-width: 992px) {
+    .passport-card-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Columna de Avatar */
+.pilot-photo-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    background: rgba(12, 12, 16, 0.6);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 8px;
+    padding: 20px 15px;
+}
+
+.pilot-hologram-frame {
+    width: 130px;
+    height: 130px;
+    border-radius: 10px;
+    background: #08080a;
+    border: 2px solid var(--cyan-neon);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+}
+
+.pilot-holo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.holo-scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 4px);
+    pointer-events: none;
+}
+
+.holo-verified-tag {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    background: rgba(16, 185, 129, 0.9);
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 900;
+    padding: 2px 4px;
+    border-radius: 2px;
+    text-align: center;
+}
+
+.pilot-nick-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.pilot-subname {
+    font-size: 0.72rem;
+    color: var(--texto-secundario);
+}
+
+.passport-tier-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.15);
+    border: 1px solid var(--rojo-neon);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* Columna de Detalles y Ficha Técnica */
+.pilot-details-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.passport-block-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--cyan-neon);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.passport-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .passport-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.p-stat-box {
+    background: rgba(12, 12, 16, 0.7);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.p-stat-lbl {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+}
+
+.p-stat-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.val-cyan { color: var(--cyan-neon); }
+.val-green { color: var(--verde-pista); }
+.val-gold { color: var(--oro-podio); }
+.val-purple { color: #c084fc; }
+
+.chassis-specs-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 15px;
+    background: rgba(12, 12, 16, 0.7);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.chassis-spec-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+}
+
+.cs-label {
+    color: var(--texto-secundario);
+    font-weight: 600;
+}
+
+.cs-val {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Columna de QR */
+.pilot-qr-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 12, 16, 0.6);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 8px;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.passport-qr-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.qr-cyber-frame {
+    width: 100px;
+    height: 100px;
+    background: #000;
+    border: 2px solid var(--rojo-neon);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(215, 15, 35, 0.3);
+}
+
+.qr-large-icon {
+    font-size: 4rem;
+    color: var(--rojo-neon);
+}
+
+.qr-code-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.qr-instructions {
+    font-size: 0.65rem;
+    color: var(--texto-secundario);
+    line-height: 1.35;
+}
+
+/* ==========================================================================
+   5. SECCIÓN TIENDA OFICIAL & RECOMPENSAS DE PODIO
+   ========================================================================== */
+.store-section {
+    padding: 90px 20px;
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Barra de Billetera y Puntos de Podio */
+.wallet-status-bar {
+    background: linear-gradient(135deg, rgba(28, 28, 34, 0.95), rgba(18, 18, 22, 0.98));
+    border: 1px solid rgba(215, 15, 35, 0.35);
+    border-left: 4px solid var(--rojo-neon);
+    border-radius: 8px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.wallet-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wallet-icon-gold {
+    font-size: 1.8rem;
+    color: var(--oro-podio);
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.4));
+}
+
+.wallet-icon-cyan {
+    font-size: 1.8rem;
+    color: var(--cyan-neon);
+    filter: drop-shadow(0 0 8px var(--cyan-glow));
+}
+
+.wallet-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    display: block;
+}
+
+.wallet-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.wallet-divider-v {
+    width: 1px;
+    height: 38px;
+    background: rgba(160, 160, 165, 0.15);
+}
+
+.wallet-badge-tier {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.12);
+    border: 1px solid var(--rojo-neon);
+    padding: 6px 14px;
+    border-radius: 4px;
+}
+
+/* Filtros de la Tienda */
+.store-filters-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.store-filter-btn {
+    background: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.15);
+    color: var(--texto-secundario);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.store-filter-btn:hover, .store-filter-btn.active {
+    background: var(--rojo-neon);
+    border-color: var(--rojo-neon);
+    color: #fff;
+    box-shadow: 0 0 14px var(--rojo-glow);
+}
+
+/* Grilla de Productos */
+.store-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: var(--bg-secundario);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rojo-neon);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 16px rgba(215, 15, 35, 0.15);
+}
+
+.product-badge-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 3px;
+    z-index: 5;
+}
+
+.badge-merch { background: rgba(0, 243, 255, 0.15); color: var(--cyan-neon); border: 1px solid var(--cyan-neon); }
+.badge-driver { background: rgba(215, 15, 35, 0.15); color: var(--rojo-neon); border: 1px solid var(--rojo-neon); }
+.badge-hw { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid #c084fc; }
+.badge-acc { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid #f59e0b; }
+.badge-exclusive { background: rgba(251, 191, 36, 0.2); color: var(--oro-podio); border: 1px solid var(--oro-podio); }
+.badge-pro { background: rgba(16, 185, 129, 0.15); color: var(--verde-pista); border: 1px solid var(--verde-pista); }
+
+.product-image-box {
+    height: 180px;
+    background: radial-gradient(circle at center, #1b1b22 0%, #0d0d10 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid rgba(160, 160, 165, 0.1);
+}
+
+.product-icon-placeholder {
+    font-size: 4.5rem;
+    color: rgba(215, 15, 35, 0.6);
+    filter: drop-shadow(0 0 14px rgba(215, 15, 35, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-icon-placeholder {
+    transform: scale(1.1);
+}
+
+.product-coming-soon-ribbon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(160, 160, 165, 0.3);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 2px;
+}
+
+.product-info-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.product-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.product-desc {
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    line-height: 1.4;
+}
+
+.product-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 14, 0.6);
+    border: 1px solid rgba(160, 160, 165, 0.1);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 4px;
+}
+
+.price-usd {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.price-points {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: var(--oro-podio);
+}
+
+.product-actions-group {
+    padding: 0 16px 16px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn-store-action {
+    padding: 8px 6px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.btn-buy-points {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: var(--oro-podio);
+}
+
+.btn-buy-points:hover {
+    background: var(--oro-podio);
+    color: #000;
+}
+
+.btn-buy-usd {
+    background: rgba(215, 15, 35, 0.12);
+    border: 1px solid var(--rojo-neon);
+    color: #fff;
+}
+
+.btn-buy-usd:hover {
+    background: var(--rojo-neon);
+    color: #fff;
+    box-shadow: 0 0 12px var(--rojo-glow);
+}
+
+/* Ajustes para Tema Claro en Pasaporte y Tienda */
+body.tema-claro .passport-card-cyber,
+body.tema-claro .wallet-status-bar,
+body.tema-claro .product-card {
+    background: #ffffff;
+    border-color: rgba(215, 15, 35, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+body.tema-claro .passport-card-topbar,
+body.tema-claro .pilot-photo-column,
+body.tema-claro .p-stat-box,
+body.tema-claro .chassis-specs-row,
+body.tema-claro .pilot-qr-column,
+body.tema-claro .product-price-row {
+    background: #faf5f5;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.tema-claro .pilot-nick-text,
+body.tema-claro .p-stat-val,
+body.tema-claro .cs-val,
+body.tema-claro .qr-code-title,
+body.tema-claro .wallet-value,
+body.tema-claro .product-title,
+body.tema-claro .price-usd {
+    color: #1f2937;
+}
+
+body.tema-claro .product-image-box {
+    background: #fdf2f2;
+}
+

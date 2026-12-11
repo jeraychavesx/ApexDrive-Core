@@ -14,7 +14,7 @@ export const TournamentsModule = (() => {
       registered: 16,
       max: 16,
       prize: '$2,500 USD + Trofeo',
-      desc: 'Manga estelar con teleoperación FPV en pista real. Acceso a telemetría activa.',
+      desc: 'Manga estelar con teleoperación FPV en pista real. Chasis estandarizado Zero-1.',
       isRegistered: true
     },
     {
@@ -53,7 +53,7 @@ export const TournamentsModule = (() => {
       registered: 3,
       max: 16,
       prize: '$600 USD + Membresía Pro',
-      desc: 'Iniciación para pilotos ELO < 1000. Chasis Zero-1 estándar provisto.',
+      desc: 'Iniciación para pilotos ELO < 1000. Chasis Zero-1 provisto por la organización.',
       isRegistered: false
     }
   ];
@@ -118,7 +118,7 @@ export const TournamentsModule = (() => {
       `;
     }).join('');
 
-    // Bind registration buttons
+    // Asignar listeners a los botones de inscripción
     document.querySelectorAll('.btn-register-trn').forEach(btn => {
       btn.addEventListener('click', () => {
         const trnId = btn.getAttribute('data-id');
@@ -142,15 +142,7 @@ export const TournamentsModule = (() => {
       dismissTicketBtn.addEventListener('click', () => ticketModal.classList.remove('active'));
     }
 
-    // Chassis selector options
-    document.querySelectorAll('.chassis-pick-opt').forEach(opt => {
-      opt.addEventListener('click', () => {
-        document.querySelectorAll('.chassis-pick-opt').forEach(o => o.classList.remove('active'));
-        opt.classList.add('active');
-      });
-    });
-
-    // Submit Registration
+    // Enviar formulario de inscripción con chasis único
     if (formReg) {
       formReg.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -161,7 +153,7 @@ export const TournamentsModule = (() => {
 
         if (regModal) regModal.classList.remove('active');
 
-        // Set ticket code
+        // Generar código de ticket digital QR
         const passCode = `APEX-LAN-${Math.floor(1000 + Math.random() * 9000)}`;
         const codeEl = document.getElementById('ticketPassCode');
         if (codeEl) codeEl.textContent = `PASS: ${passCode}`;
