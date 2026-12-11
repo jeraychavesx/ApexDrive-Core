@@ -1,9 +1,9 @@
-// Lista de competidores adaptada a la estética oficial
+// Lista de competidores adaptada a la estética oficial con alto contraste sobre pista roja
 let competitors = [
-  { id: 'CAR-01', name: 'ApexPro_01', car: 'Zero-1 Redline', color: 'rgb(215, 15, 35)', progress: 0, speed: 42, lapTime: '1:12.42' },
-  { id: 'CAR-02', name: 'CyberRacer', car: 'Zero-1 Crimson', color: '#ff4d4d', progress: 0.25, speed: 45, lapTime: '1:11.90' },
-  { id: 'CAR-03', name: 'VortexPilot', car: 'Zero-1 Dark', color: '#a0a0a5', progress: 0.50, speed: 39, lapTime: '1:13.10' },
-  { id: 'CAR-04', name: 'NeonDrifter', car: 'Zero-1 Ghost', color: '#f0f0f2', progress: 0.75, speed: 41, lapTime: '1:12.88' }
+  { id: 'CAR-01', name: 'CyberRacer_X', car: 'Zero-1 Cyber-Spec', color: '#00f3ff', progress: 0, speed: 45, lapTime: '1:10.82' },
+  { id: 'CAR-02', name: 'KAIZEN-01', car: 'Zero-1 Gold Masters', color: '#fbbf24', progress: 0.25, speed: 44, lapTime: '1:11.20' },
+  { id: 'CAR-03', name: 'VALKYRIE-09', car: 'Zero-1 Emerald FPV', color: '#10b981', progress: 0.50, speed: 42, lapTime: '1:11.90' },
+  { id: 'CAR-04', name: 'ApexPro_01', car: 'Zero-1 White Ghost', color: '#ffffff', progress: 0.75, speed: 41, lapTime: '1:12.45' }
 ];
 
 let isLive = true;

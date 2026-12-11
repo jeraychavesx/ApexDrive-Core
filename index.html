@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ApexDrive Core</title>
+    <title>ApexDrive Core - Teleoperación RC & Telemetría en Tiempo Real</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <header>
@@ -40,6 +40,8 @@
                 <li><a href="index.html#caracteristicas" class="dropdown-link">Características</a></li>
                 <li><a href="index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
                 <li><a href="index.html#ranking" class="dropdown-link">Ranking</a></li>
+                <li><a href="index.html#pasaporte" class="dropdown-link">Pasaporte</a></li>
+                <li><a href="index.html#tienda" class="dropdown-link">Tienda</a></li>
                 <li><a href="index.html#equipo" class="dropdown-link">Equipo</a></li>
                 <li><a href="index.html#contacto" class="dropdown-link">Contacto</a></li>
             </ul>
@@ -60,11 +62,18 @@
                 En Vivo <i class="fa-solid fa-chevron-down dropdown-icon"></i>
             </a>
             <ul class="dropdown-menu">
-                <li><a href="en-vivo.html#stream" class="dropdown-link">Transmisión </a></li>
-                <li><a href="en-vivo.html#telemetria" class="dropdown-link">Telemetría</a></li>
+                <li><a href="en-vivo.html#stream" class="dropdown-link">Transmisión</a></li>
+                <li><a href="en-vivo.html#telemetria" class="dropdown-link">Telemetría & Radar</a></li>
             </ul>
         </li>
+        <li class="nav-item">
+            <a href="#pasaporte" class="nav-link">Pasaporte</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tienda" class="nav-link">Tienda <span class="nav-badge-pill">REWARDS</span></a>
+        </li>
     </ul>
+
     <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
     <div class="nav-actions">
         <a href="#" class="btn-cta" id="openLoginBtn">Acceder</a>
@@ -107,14 +116,18 @@
 
   </div>
 </div>
-<!-- ESPACIADOR PARA EVITAR SOLAPAMIENTO DE LA NAVBAR FIJA --><!-- CONTENIDO PRINCIPAL ENCAPSULADO -->
+
+<!-- CONTENIDO PRINCIPAL -->
 <main>
-    <!-- 2. SECCIÓN HERO (Sincronizada con .hero-section) -->
+    <!-- 2. SECCIÓN HERO -->
     <section class="hero-section" id="inicio">
         <div class="hero-content">
             <h1>Teleoperación de Alto Rendimiento</h1>
             <p>Domina el circuito real desde el mundo virtual con telemetría de ultra-baja latencia.</p>
-            <a href="#contacto" class="btn-submit" style="text-decoration: none; display: inline-block;">Unirse a un Torneo</a>
+            <div class="hero-btn-group">
+                <a href="#contacto" class="btn-submit" style="text-decoration: none; display: inline-block;">Unirse a un Torneo</a>
+                <a href="#tienda" class="btn-secondary-hud" style="text-decoration: none; display: inline-block;"><i class="fa-solid fa-trophy"></i> Tienda & Recompensas</a>
+            </div>
         </div>
         <!-- Espacio para video / simulación interactiva -->
         <div class="hero-video-mockup">
@@ -123,7 +136,8 @@
             </div>
         </div>
     </section>
-    <!-- 3. SECCIÓN CARACTERÍSTICAS / DOLOR DEL CLIENTE (Sincronizada con .features-section) -->
+
+    <!-- 3. SECCIÓN CARACTERÍSTICAS -->
     <section class="features-section" id="caracteristicas">
         <h2 class="section-title">Nuestras <span>Características</span></h2>
         <div class="cards-grid">
@@ -150,252 +164,642 @@
             </article>
         </div>
     </section>
+
+    <!-- SECCIÓN FLOTA OFICIAL -->
     <section class="flota-section" id="flota">
-    <h2 class="section-title">Flota Oficial <span>ApexDrive Zero-1</span></h2>
-    <p class="section-subtitle">Vehículo a escala estandarizado para competencia de alto rendimiento.</p>
+        <h2 class="section-title">Flota Oficial <span>ApexDrive Zero-1</span></h2>
+        <p class="section-subtitle">Vehículo a escala estandarizado para competencia de alto rendimiento.</p>
 
-    <div class="flota-container">
-        <div class="flota-card-visual">
-            <div class="badge-hud">SPEC A - 2026</div>
-            <div class="car-placeholder">
-                <i class="fas fa-car-side car-icon"></i>
+        <div class="flota-container">
+            <div class="flota-card-visual">
+                <div class="badge-hud">SPEC A - 2026</div>
+                <div class="car-placeholder">
+                    <i class="fas fa-car-side car-icon"></i>
+                </div>
+                <span class="flota-tag">CHASIS MODULAR PETG 3D</span>
             </div>
-            <span class="flota-tag">CHASIS MODULAR PETG 3D</span>
+
+            <div class="flota-specs">
+                <h3>Especificaciones de Teleoperación</h3>
+                <ul class="specs-list">
+                    <li>
+                        <span class="spec-label"><i class="fas fa-camera"></i> Cámara FPV:</span>
+                        <span class="spec-val">Sensor HD 120 FPS / Transmisión Digital 5.8 GHz</span>
+                    </li>
+                    <li>
+                        <span class="spec-label"><i class="fas fa-microchip"></i> Procesamiento:</span>
+                        <span class="spec-val">Controlador PWM de respuesta inmediata (&lt; 8ms)</span>
+                    </li>
+                    <li>
+                        <span class="spec-label"><i class="fas fa-bolt"></i> Alimentación:</span>
+                        <span class="spec-val">Batería LiPo 2S con Telemetría de Voltaje activa</span>
+                    </li>
+                    <li>
+                        <span class="spec-label"><i class="fas fa-cubes"></i> Estructura:</span>
+                        <span class="spec-val">Chasis impreso en PETG de alta resistencia a impacto</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN RANKING SEMANAL -->
+    <section class="mini-leaderboard" id="ranking">
+        <h2 class="section-title">Top <span>Pilotos de la Semana</span></h2>
+        
+        <div class="leaderboard-table-container">
+            <table class="hud-table">
+                <thead>
+                    <tr>
+                        <th>POS</th>
+                        <th>PILOTO</th>
+                        <th>ESCUDERÍA</th>
+                        <th>MEJOR TIEMPO</th>
+                        <th>PUNTOS ELO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="top-1">
+                        <td><span class="podium-badge gold">🥇 01</span></td>
+                        <td><strong>CyberRacer_X</strong></td>
+                        <td>Redline Dynamics</td>
+                        <td class="time-highlight">34.215s</td>
+                        <td>1,250 PTS</td>
+                    </tr>
+                    <tr class="top-2">
+                        <td><span class="podium-badge silver">🥈 02</span></td>
+                        <td><strong>ApexKitten</strong></td>
+                        <td>Ghost Racing</td>
+                        <td class="time-highlight">34.890s</td>
+                        <td>1,180 PTS</td>
+                    </tr>
+                    <tr class="top-3">
+                        <td><span class="podium-badge bronze">🥉 03</span></td>
+                        <td><strong>Vortex_JP</strong></td>
+                        <td>Neón Drivers</td>
+                        <td class="time-highlight">35.012s</td>
+                        <td>1,090 PTS</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
-        <div class="flota-specs">
-            <h3>Especificaciones de Teleoperación</h3>
-            <ul class="specs-list">
-                <li>
-                    <span class="spec-label"><i class="fas fa-camera"></i> Cámara FPV:</span>
-                    <span class="spec-val">Sensor HD 120 FPS / Transmisión Digital 5.8 GHz</span>
-                </li>
-                <li>
-                    <span class="spec-label"><i class="fas fa-microchip"></i> Procesamiento:</span>
-                    <span class="spec-val">Controlador PWM de respuesta inmediata (< 8ms)</span>
-                </li>
-                <li>
-                    <span class="spec-label"><i class="fas fa-bolt"></i> Alimentación:</span>
-                    <span class="spec-val">Batería LiPo 2S con Telemetría de Voltaje activa</span>
-                </li>
-                <li>
-                    <span class="spec-label"><i class="fas fa-cubes"></i> Estructura:</span>
-                    <span class="spec-val">Chasis impreso en PETG de alta resistencia a impacto</span>
-                </li>
-            </ul>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="competencias.html" class="btn-submit" style="text-decoration: none; display: inline-block;">
+                Ver Clasificación Completa y Torneos <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="mini-leaderboard" id="ranking">
-    <h2 class="section-title">Top <span>Pilotos de la Semana</span></h2>
-    
-    <div class="leaderboard-table-container">
-        <table class="hud-table">
-            <thead>
-                <tr>
-                    <th>POS</th>
-                    <th>PILOTO</th>
-                    <th>ESCUDERÍA</th>
-                    <th>MEJOR TIEMPO</th>
-                    <th>PUNTOS ELO</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="top-1">
-                    <td><span class="podium-badge gold">🥇 01</span></td>
-                    <td><strong>CyberRacer_X</strong></td>
-                    <td>Redline Dynamics</td>
-                    <td class="time-highlight">34.215s</td>
-                    <td>1,250 PTS</td>
-                </tr>
-                <tr class="top-2">
-                    <td><span class="podium-badge silver">🥈 02</span></td>
-                    <td><strong>ApexKitten</strong></td>
-                    <td>Ghost Racing</td>
-                    <td class="time-highlight">34.890s</td>
-                    <td>1,180 PTS</td>
-                </tr>
-                <tr class="top-3">
-                    <td><span class="podium-badge bronze">🥉 03</span></td>
-                    <td><strong>Vortex_JP</strong></td>
-                    <td>Neón Drivers</td>
-                    <td class="time-highlight">35.012s</td>
-                    <td>1,090 PTS</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <!-- ====================================================================
+         4. SECCIÓN PASAPORTE DE PILOTO (FIA-APEX SUPERLICENSE)
+         ==================================================================== -->
+    <section class="passport-web-section" id="pasaporte">
+        <div class="section-header-tag">
+            <span class="tag-hud">// DIGITAL CREDENTIALS & LICENSING</span>
+            <h2 class="section-title">Pasaporte <span>Oficial de Piloto</span></h2>
+            <p class="section-subtitle">
+                Ficha técnica oficial, credencial digital con verificación QR y registro de telemetría de chasis Zero-1.
+            </p>
+        </div>
 
-    <div style="text-align: center; margin-top: 30px;">
-        <a href="competencias.html" class="btn-submit" style="text-decoration: none; display: inline-block;">
-            Ver Clasificación Completa y Torneos <i class="fas fa-arrow-right"></i>
-        </a>
-    </div>
-</section>
-    <!-- 4. SECCIÓN EQUIPO (ID corregido en minúsculas) -->
+        <!-- Selector de Pilotos para Visualización -->
+        <div class="passport-pilot-selector">
+            <span class="selector-lbl">Consultar Pasaporte:</span>
+            <div class="pilot-chips-bar">
+                <button class="btn-chip-pilot active" data-pilot="cyberracer">CyberRacer_X (#07)</button>
+                <button class="btn-chip-pilot" data-pilot="kaizen">KAIZEN-01 (#01)</button>
+                <button class="btn-chip-pilot" data-pilot="valkyrie">VALKYRIE-09 (#09)</button>
+            </div>
+        </div>
+
+        <!-- Tarjeta Maestra de Pasaporte Digital -->
+        <div class="passport-card-cyber">
+            <div class="passport-card-topbar">
+                <div class="license-org-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>FIA-APEX TELEMETRY RACING COMMISSION</span>
+                </div>
+                <div class="passport-id-badge" id="passIdTag">APX-2026-COL-0084</div>
+            </div>
+
+            <div class="passport-card-body">
+                <!-- Columna Izquierda: Avatar y Rango -->
+                <div class="pilot-photo-column">
+                    <div class="pilot-hologram-frame">
+                        <img src="assets/img/team/pilot_1.png" alt="Avatar Piloto" id="passportPhoto" class="pilot-holo-img">
+                        <div class="holo-scanline"></div>
+                        <span class="holo-verified-tag"><i class="fa-solid fa-circle-check"></i> VERIFICADO</span>
+                    </div>
+                    <div class="passport-callsign-box">
+                        <h3 class="pilot-nick-text" id="passportCallsign">CyberRacer_X</h3>
+                        <span class="pilot-subname" id="passportRealName">Alex Silva R. • Bogotá, COL</span>
+                    </div>
+                    <div class="passport-tier-badge" id="passportTier">APEX S-CLASS PRO LICENSED</div>
+                </div>
+
+                <!-- Columna Central: Métricas Oficiales de Pista -->
+                <div class="pilot-details-column">
+                    <h4 class="passport-block-title"><i class="fa-solid fa-chart-simple"></i> MÉTRICAS DE SUPERLICENCIA</h4>
+                    <div class="passport-stats-grid">
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">PUNTAJE ELO</span>
+                            <span class="p-stat-val val-cyan" id="passEloVal">1,250 PTS</span>
+                        </div>
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">PUNTOS SUPERLICENCIA</span>
+                            <span class="p-stat-val val-green">12 / 12 (LIMPIA)</span>
+                        </div>
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">VICTORIAS OFICIALES</span>
+                            <span class="p-stat-val val-gold" id="passWinsVal">14 WINS</span>
+                        </div>
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">PODIOS TOTALES</span>
+                            <span class="p-stat-val" id="passPodiumsVal">26 PODIOS</span>
+                        </div>
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">RÉCORD DE VUELTA</span>
+                            <span class="p-stat-val val-purple" id="passBestLapVal">33.980s</span>
+                        </div>
+                        <div class="p-stat-box">
+                            <span class="p-stat-lbl">GRUPO SANGUÍNEO</span>
+                            <span class="p-stat-val">O POSITIVO (O+)</span>
+                        </div>
+                    </div>
+
+                    <!-- Ficha Técnica del Chasis Asignado -->
+                    <h4 class="passport-block-title" style="margin-top: 15px;"><i class="fa-solid fa-microchip"></i> FICHA TÉCNICA DEL CHASIS ZERO-1</h4>
+                    <div class="chassis-specs-row">
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Chasis:</span>
+                            <span class="cs-val">Zero-1 Modular PETG Carbon</span>
+                        </div>
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Peso en Báscula:</span>
+                            <span class="cs-val">482g (Tolerancia ±5g)</span>
+                        </div>
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Motor & Relación:</span>
+                            <span class="cs-val">Brushless 3500KV (19T/48T)</span>
+                        </div>
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Alimentación:</span>
+                            <span class="cs-val">LiPo 2S 7.4V 1500mAh 100C</span>
+                        </div>
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Canal RF FPV:</span>
+                            <span class="cs-val val-cyan" id="passChannelVal">CH-R1 (5658 MHz)</span>
+                        </div>
+                        <div class="chassis-spec-item">
+                            <span class="cs-label">Escudería:</span>
+                            <span class="cs-val" id="passTeamVal">Redline Dynamics FPV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Código QR de Boxes -->
+                <div class="pilot-qr-column">
+                    <div class="passport-qr-wrapper">
+                        <div class="qr-cyber-frame">
+                            <i class="fa-solid fa-qrcode qr-large-icon"></i>
+                        </div>
+                        <span class="qr-code-title" id="passQrString">PASS: APX-LAN-8491-07</span>
+                        <p class="qr-instructions">
+                            Presenta esta credencial en la báscula de boxes para verificación de telemetría y pesaje antes de clasificar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SECCIÓN TIENDA OFICIAL & RECOMPENSAS DE PODIO
+         ==================================================================== -->
+    <section class="store-section" id="tienda">
+        <div class="section-header-tag">
+            <span class="tag-hud">// APEXDRIVE MERCHANDISING & RACING GEAR</span>
+            <h2 class="section-title">Tienda Oficial <span>& Recompensas</span></h2>
+            <p class="section-subtitle">
+                Adquiere indumentaria oficial, componentes de chasis Zero-1 y accesorios pagando con dinero real o canjeando tus Apex Points de podio.
+            </p>
+        </div>
+
+        <!-- Banner de Billetera y Puntos de Podio -->
+        <div class="wallet-status-bar">
+            <div class="wallet-stat-item">
+                <i class="fa-solid fa-trophy wallet-icon-gold"></i>
+                <div>
+                    <span class="wallet-label">TUS PUNTOS DE PODIO (APEX POINTS):</span>
+                    <strong class="wallet-value">2,450 PTS</strong>
+                </div>
+            </div>
+            <div class="wallet-divider-v"></div>
+            <div class="wallet-stat-item">
+                <i class="fa-solid fa-wallet wallet-icon-cyan"></i>
+                <div>
+                    <span class="wallet-label">SALDO BILLETERA DIGITAL:</span>
+                    <strong class="wallet-value">$0.00 USD</strong>
+                </div>
+            </div>
+            <div class="wallet-divider-v"></div>
+            <div class="wallet-badge-tier">
+                <i class="fa-solid fa-star"></i> TIER: PILOTO S-CLASS (10% OFF EN MERCH)
+            </div>
+        </div>
+
+        <!-- Filtros de Categoría de la Tienda -->
+        <div class="store-filters-bar">
+            <button class="store-filter-btn active" data-category="all">TODOS LOS ARTÍCULOS</button>
+            <button class="store-filter-btn" data-category="merch">ROPA & MERCH OFICIAL</button>
+            <button class="store-filter-btn" data-category="hardware">COMPONENTES ZERO-1</button>
+            <button class="store-filter-btn" data-category="accessories">ACCESORIOS DE PADDOCK</button>
+            <button class="store-filter-btn" data-category="exclusive">EXCLUSIVOS DE PODIO</button>
+        </div>
+
+        <!-- Grilla de Productos -->
+        <div class="store-products-grid">
+            
+            <!-- Producto 1: Hoodie Oficial -->
+            <article class="product-card" data-category="merch">
+                <div class="product-badge-tag badge-merch">MERCH OFICIAL</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-shirt product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Hoodie ApexDrive Team Cyberpunk</h3>
+                    <p class="product-desc">Sudadera oficial con capucha, algodón de alto gramaje, bordado 3D reflectivo y cremalleras selladas.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 65.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 1,800 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Hoodie ApexDrive Team Cyberpunk" data-cost="1,800 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Hoodie ApexDrive Team Cyberpunk" data-cost="$65.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($65 USD)
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 2: Jersey de Carrera -->
+            <article class="product-card" data-category="merch">
+                <div class="product-badge-tag badge-driver">EDICIÓN PILOTO</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-vest product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Camiseta Técnica FPV Pilot Racing Jersey</h3>
+                    <p class="product-desc">Tejido transpirable de secado rápido con diseño de telemetría y espacio para dorsal personalizado.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 35.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 950 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Camiseta Técnica FPV Pilot Racing Jersey" data-cost="950 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Camiseta Técnica FPV Pilot Racing Jersey" data-cost="$35.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($35 USD)
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 3: Kit Chasis Zero-1 -->
+            <article class="product-card" data-category="hardware">
+                <div class="product-badge-tag badge-hw">HARDWARE 3D</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-cubes product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Kit Repuestos Chasis Zero-1 PETG Carbon</h3>
+                    <p class="product-desc">Set completo de brazos de suspensión, paragolpes reforzados y bancada de motor impresos en PETG-CF.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 45.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 1,200 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Kit Repuestos Chasis Zero-1 PETG Carbon" data-cost="1,200 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Kit Repuestos Chasis Zero-1 PETG Carbon" data-cost="$45.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($45 USD)
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 4: Gorra Snapback -->
+            <article class="product-card" data-category="accessories">
+                <div class="product-badge-tag badge-acc">ACCESORIOS</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-hat-cowboy-side product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Gorra Snapback ApexDrive Neón Red</h3>
+                    <p class="product-desc">Gorra estructurada de 6 paneles con logotipo bordado de alta densidad y visera inferior en fibra de carbono.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 28.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 750 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Gorra Snapback ApexDrive Neón Red" data-cost="750 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Gorra Snapback ApexDrive Neón Red" data-cost="$28.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($28 USD)
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 5: Pack Baterías LiPo -->
+            <article class="product-card" data-category="exclusive">
+                <div class="product-badge-tag badge-exclusive">EXCLUSIVO PODIO</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-bolt-lightning product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Pack 2x Baterías LiPo 2S 100C Graphene</h3>
+                    <p class="product-desc">Celdas de grafeno de alta descarga y baja resistencia interna para máxima aceleración en recta final.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 55.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 1,500 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Pack 2x Baterías LiPo 2S 100C Graphene" data-cost="1,500 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Pack 2x Baterías LiPo 2S 100C Graphene" data-cost="$55.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($55 USD)
+                    </button>
+                </div>
+            </article>
+
+            <!-- Producto 6: Manubrio Coleccionista -->
+            <article class="product-card" data-category="hardware">
+                <div class="product-badge-tag badge-pro">PROPIETARY HW</div>
+                <div class="product-image-box">
+                    <i class="fa-solid fa-gamepad product-icon-placeholder"></i>
+                    <span class="product-coming-soon-ribbon">PRÓXIMAMENTE</span>
+                </div>
+                <div class="product-info-body">
+                    <h3 class="product-title">Manubrio ApexDrive Pro Telemetry Wheel</h3>
+                    <p class="product-desc">Volante de teleoperación ergonómico con force feedback haptico, levas magnéticas y pantalla OLED de telemetría.</p>
+                    <div class="product-price-row">
+                        <div class="price-usd"><i class="fa-solid fa-dollar-sign"></i> 180.00 USD</div>
+                        <div class="price-points"><i class="fa-solid fa-trophy"></i> 5,000 PTS</div>
+                    </div>
+                </div>
+                <div class="product-actions-group">
+                    <button class="btn-store-action btn-buy-points" data-product="Manubrio ApexDrive Pro Telemetry Wheel" data-cost="5,000 PTS">
+                        <i class="fa-solid fa-trophy"></i> Canjear con Puntos
+                    </button>
+                    <button class="btn-store-action btn-buy-usd" data-product="Manubrio ApexDrive Pro Telemetry Wheel" data-cost="$180.00 USD">
+                        <i class="fa-solid fa-cart-shopping"></i> Comprar ($180 USD)
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN EQUIPO (CON ESTADO OFFLINE EN YEIMMY CANCHALA) -->
     <section class="equipo" id="equipo">
         <h2 class="section-title">Nuestro <span>Equipo</span></h2>
         <div class="team-container">
             <div class="team-row">
-                <div class="team-member card-style">
-                    <img src="assets/img/team/yeimmy.png" alt="Yeimmy Alexandra Canchala">
+                <!-- Yeimmy Alexandra Canchala (INDICADOR OFFLINE) -->
+                <div class="team-member card-style member-offline">
+                    <div class="member-avatar-container">
+                        <img src="assets/img/team/yeimmy.png" alt="Yeimmy Alexandra Canchala">
+                        <span class="member-status-badge status-offline" title="Estado: Offline">
+                            <span class="status-indicator-light light-offline"></span> OFFLINE
+                        </span>
+                    </div>
                     <h4>Yeimmy Alexandra<br>Canchala</h4>
                     <p>Analista de Requisitos</p>
                 </div>
+
                 <div class="team-member card-style">
-                    <img src="assets/img/team/jeray.png" alt="Jeray Santiago Chaves">
+                    <div class="member-avatar-container">
+                        <img src="assets/img/team/jeray.png" alt="Jeray Santiago Chaves">
+                        <span class="member-status-badge status-online" title="Estado: Online / En Pista">
+                            <span class="status-indicator-light light-online"></span> EN PISTA
+                        </span>
+                    </div>
                     <h4>Jeray Santiago<br>Chaves</h4>
                     <p>Tester / QA</p>
                 </div>
+
                 <div class="team-member card-style">
-                    <img src="assets/img/team/stid.png" alt="Stid Alejandro Garcia">
+                    <div class="member-avatar-container">
+                        <img src="assets/img/team/stid.png" alt="Stid Alejandro Garcia">
+                        <span class="member-status-badge status-online" title="Estado: Online / En Pista">
+                            <span class="status-indicator-light light-online"></span> EN PISTA
+                        </span>
+                    </div>
                     <h4>Stid Alejandro<br>Garcia</h4>
                     <p>Desarrollador Frontend</p>
                 </div>
             </div>
+
             <div class="team-row">
                 <div class="team-member card-style">
-                    <img src="assets/img/team/harold.png" alt="Harold Santiago Mengua">
+                    <div class="member-avatar-container">
+                        <img src="assets/img/team/harold.png" alt="Harold Santiago Mengua">
+                        <span class="member-status-badge status-online" title="Estado: Online / En Pista">
+                            <span class="status-indicator-light light-online"></span> EN PISTA
+                        </span>
+                    </div>
                     <h4>Harold Santiago<br>Mengua</h4>
                     <p>Desarrollador Backend</p>
                 </div>
+
                 <div class="team-member card-style">
-                    <img src="assets/img/team/joscelyn.png" alt="Joscelyn Michelle Naranjo">
+                    <div class="member-avatar-container">
+                        <img src="assets/img/team/joscelyn.png" alt="Joscelyn Michelle Naranjo">
+                        <span class="member-status-badge status-online" title="Estado: Online / En Pista">
+                            <span class="status-indicator-light light-online"></span> EN PISTA
+                        </span>
+                    </div>
                     <h4>Joscelyn Michelle<br>Naranjo</h4>
                     <p>Diseñadora UX/UI</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- BANNER DE ESTADÍSTICAS LAN -->
     <section class="stats-banner">
-    <div class="stat-item">
-        <span class="stat-number" id="stat-latency">&lt; 12ms</span>
-        <span class="stat-label">LATENCIA PROMEDIO</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-        <span class="stat-number">1,480+</span>
-        <span class="stat-label">PILOTOS REGISTRADOS</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-        <span class="stat-number">95.4K</span>
-        <span class="stat-label">VUELTAS COMPLETADAS</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-        <span class="stat-number status-online">● ONLINE</span>
-        <span class="stat-label">ESTADO RED LAN</span>
-    </div>
-</section>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-latency">&lt; 12ms</span>
+            <span class="stat-label">LATENCIA PROMEDIO</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number">1,480+</span>
+            <span class="stat-label">PILOTOS REGISTRADOS</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number">95.4K</span>
+            <span class="stat-label">VUELTAS COMPLETADAS</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number status-online">● ONLINE</span>
+            <span class="stat-label">ESTADO RED LAN</span>
+        </div>
+    </section>
 
-
-    <!-- 5. SECCIÓN FORMULARIO DE CONTACTO (IDs y atributos for únicos y corregidos) -->
+    <!-- 7. SECCIÓN FORMULARIO DE CONTACTO -->
     <section class="contact-section" id="contacto">
         <h2 class="section-title" style="margin-bottom: 20px;">Registrar <span>Evento</span></h2>
         <p style="color: var(--texto-secundario); margin-bottom: 40px; text-align: center; max-width: 500px;">
-            Déjanos tus datos para registrarte y poder estar atento a proximas carreras y eventos.
+            Déjanos tus datos para registrarte y poder estar atento a próximas carreras y eventos.
         </p>
         <form class="contact-form-cyberpunk" id="telemetryForm">
-  <div class="form-layout-grid">
-    
-    <div class="form-inputs-column">
-      <div class="form-group">
-        <label for="pilotName">// NOMBRE O EMPRESA</label>
-        <input type="text" id="pilotName" required placeholder="Ej: ProDriver_01">
-      </div>
+            <div class="form-layout-grid">
+                <div class="form-inputs-column">
+                    <div class="form-group">
+                        <label for="pilotName">// NOMBRE O EMPRESA</label>
+                        <input type="text" id="pilotName" required placeholder="Ej: ProDriver_01">
+                    </div>
 
-      <div class="form-group">
-        <label for="pilotEmail">// CORREO DE PILOTO O EMPRESA</label>
-        <input type="email" id="pilotEmail" required placeholder="piloto@apexdrive.io">
-      </div>
+                    <div class="form-group">
+                        <label for="pilotEmail">// CORREO DE PILOTO O EMPRESA</label>
+                        <input type="email" id="pilotEmail" required placeholder="piloto@apexdrive.io">
+                    </div>
 
-      <div class="form-group">
-        <label for="circuitSelect">// CIUDAD</label>
-        <input type="text" id="circuitSelect" required placeholder="Ej: Bogotá">
-      </div>
+                    <div class="form-group">
+                        <label for="circuitSelect">// CIUDAD</label>
+                        <input type="text" id="circuitSelect" required placeholder="Ej: Bogotá">
+                    </div>
 
-      <div class="form-group">
-        <label for="telemetryNotes">// MENSAJE</label>
-        <textarea id="telemetryNotes" rows="3" placeholder="Especificaciones de setup, telemetría o consulta..."></textarea>
-      </div>
-    </div>
+                    <div class="form-group">
+                        <label for="telemetryNotes">// MENSAJE</label>
+                        <textarea id="telemetryNotes" rows="3" placeholder="Especificaciones de setup, telemetría o consulta..."></textarea>
+                    </div>
+                </div>
 
-    <div class="form-shifter-column">
-      <div class="gated-shifter-container">
-        <div class="gated-plate-header">
-          <span class="plate-title">// SHIFTER ENGAGE</span>
-          <span class="gear-status" id="gatedGearDisplay">GEAR: N</span>
-        </div>
+                <div class="form-shifter-column">
+                    <div class="gated-shifter-container">
+                        <div class="gated-plate-header">
+                            <span class="plate-title">// SHIFTER ENGAGE</span>
+                            <span class="gear-status" id="gatedGearDisplay">GEAR: N</span>
+                        </div>
 
-        <div class="gated-plate" id="gatedPlate">
-          <div class="gated-channel"></div>
-          
-          <div class="gate-slot slot-n">N</div>
-          <div class="gate-slot slot-d">D</div>
+                        <div class="gated-plate" id="gatedPlate">
+                            <div class="gated-channel"></div>
+                            
+                            <div class="gate-slot slot-n">N</div>
+                            <div class="gate-slot slot-d">D</div>
 
-          <div class="gated-knob" id="gatedKnob" role="button" aria-label="Enganchar Transmisión">
-            <div class="knob-head">
-              <div class="knob-dot"></div>
+                            <div class="gated-knob" id="gatedKnob" role="button" aria-label="Enganchar Transmisión">
+                                <div class="knob-head">
+                                    <div class="knob-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="gated-instruction" id="gatedInstruction">
+                            ARRASTRA ABAJO [D]<br>PARA ENVIAR
+                        </span>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-
-        <span class="gated-instruction" id="gatedInstruction">
-          ARRASTRA ABAJO [D]<br>PARA ENVIAR
-        </span>
-      </div>
-    </div>
-
-  </div>
-</form>
+        </form>
     </section>
 </main>
-<!-- BOTÓN FLOTANTE PARA CAMBIO DE TEMA -->
-<button id="interruptor" class="boton-tema" aria-label="Cambiar tema visual">
-    <i class="fas fa-moon"></i>
-</button>
-<footer class="footer-hud">
+
+<footer class="footer">
     <div class="footer-content">
         <div class="footer-brand">
-            <span class="logo-main">ApexDrive</span> <span class="logo-sub">Core</span>
-            <p>Plataforma de E-Sports Físicos & Teleoperación de Alto Rendimiento.</p>
+            <img src="assets/img/logo.png" alt="ApexDrive" class="footer-logo">
+            <span class="footer-brand-title">ApexDrive Core</span>
+            <p>Plataforma de competición y teleoperación RC de ultra baja latencia.</p>
         </div>
-        <div class="footer-status">
-            <span class="pulse-dot"></span> SERVIDOR BOGOTÁ: <strong>CONECTADO (4ms)</strong>
+        <div class="footer-links">
+            <h4>Navegación</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="competencias.html">Competencias</a>
+            <a href="en-vivo.html">En Vivo</a>
+            <a href="#pasaporte">Pasaporte</a>
+            <a href="#tienda">Tienda</a>
+            <a href="#equipo">Equipo</a>
         </div>
-        <div class="footer-copy">
-            &copy; 2026 ApexDrive Core. Todos los derechos reservados.
+        <div class="footer-meta">
+            <h4>Paddock Central</h4>
+            <p><i class="fa-solid fa-location-dot"></i> Nodo Presencial Bogotá, COL</p>
+            <p><i class="fa-solid fa-wifi"></i> Servidor LAN 5.8 GHz & WebSockets</p>
+            <span class="copy">&copy; 2026 ApexDrive Core. Todos los derechos reservados.</span>
         </div>
     </div>
 </footer>
-  <!-- MODAL DE LOGIN -->
-  <div class="login-modal-overlay" id="loginModal">
-      <div class="login-modal-card">
-          <button class="login-close" id="closeLoginBtn"><i class="fas fa-times"></i></button>
-          <div class="login-header">
-              <h2>ACCESO APEX</h2>
-              <p>INGRESA TUS CREDENCIALES DE PILOTO</p>
-          </div>
-          <form class="login-form" id="loginForm">
-              <div class="form-group">
-                  <label for="login-email">Correo Electrónico</label>
-                  <input type="email" id="login-email" placeholder="piloto@apexdrive.com" required>
-              </div>
-              <div class="form-group">
-                  <label for="login-pass">Contraseña de Enlace</label>
-                  <input type="password" id="login-pass" placeholder="••••••••" required>
-              </div>
-              <button type="submit" class="btn-login-submit">INICIAR SESIÓN</button>
-          </form>
-          <div class="login-divider">O CONECTAR CON</div>
-          <button class="btn-google-login" id="googleLoginBtn">
-              <i class="fab fa-google"></i> Continuar con Google
-          </button>
-      </div>
-  </div>
 
-  <script src="js/main.js"></script>
+<!-- BOTÓN INTERRUPTOR DE TEMA -->
+<button class="boton-tema" id="interruptor" aria-label="Cambiar tema">
+    <i class="fas fa-moon"></i>
+</button>
+
+<!-- MODAL DE LOGIN -->
+<div class="login-modal-overlay" id="loginModal">
+    <div class="login-modal-card">
+        <button class="login-close" id="closeLoginBtn"><i class="fas fa-times"></i></button>
+        <div class="login-header">
+            <h2>ACCESO APEX</h2>
+            <p>INGRESA TUS CREDENCIALES DE PILOTO</p>
+        </div>
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="login-email">Correo Electrónico</label>
+                <input type="email" id="login-email" placeholder="piloto@apexdrive.com" required>
+            </div>
+            <div class="form-group">
+                <label for="login-pass">Contraseña de Enlace</label>
+                <input type="password" id="login-pass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login-submit">INICIAR SESIÓN</button>
+        </form>
+        <div class="login-divider">O CONECTAR CON</div>
+        <button class="btn-google-login" id="googleLoginBtn">
+            <i class="fab fa-google"></i> Continuar con Google
+        </button>
+    </div>
+</div>
+
+<!-- MODAL INFORMATIVO DE LA TIENDA -->
+<div class="login-modal-overlay" id="storeModal">
+    <div class="login-modal-card" style="max-width: 440px; text-align: center;">
+        <button class="login-close" id="closeStoreModalBtn"><i class="fas fa-times"></i></button>
+        <div style="font-size: 2.8rem; color: var(--rojo-neon); margin-bottom: 12px;">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div class="login-header" style="margin-bottom: 15px;">
+            <h2 id="storeModalTitle" style="font-size: 1.3rem;">MERCANCÍA EN DESARROLLO</h2>
+            <p id="storeModalSub" style="color: var(--rojo-neon);">PRODUCCIÓN OFICIAL APEXDRIVE</p>
+        </div>
+        <p id="storeModalDesc" style="color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px;">
+            Este artículo estará disponible en la próxima fase para compra directa y canje con <strong>Puntos de Podio (Apex Points)</strong>.
+        </p>
+        <div style="background: rgba(215, 15, 35, 0.1); border: 1px dashed var(--rojo-neon); border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 0.82rem; color: #fff;">
+            <i class="fa-solid fa-trophy" style="color: #fbbf24;"></i> ¡Sigue compitiendo en los torneos oficiales para acumular más puntos de podio!
+        </div>
+        <button class="btn-login-submit" id="dismissStoreModalBtn">ENTENDIDO</button>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
 </body>
 </html>

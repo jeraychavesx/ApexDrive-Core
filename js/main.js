@@ -680,3 +680,178 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// ==========================================================================
+// CONTROLADOR DEL PASAPORTE DE PILOTO (FIA-APEX SUPERLICENSE)
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const pilotData = {
+        cyberracer: {
+            idTag: 'APX-2026-COL-0084',
+            callsign: 'CyberRacer_X',
+            realName: 'Alex Silva R. • Bogotá, COL',
+            tier: 'APEX S-CLASS PRO LICENSED',
+            photo: 'assets/img/team/pilot_1.png',
+            elo: '1,250 PTS',
+            wins: '14 WINS',
+            podiums: '26 PODIOS',
+            bestLap: '33.980s',
+            channel: 'CH-R1 (5658 MHz)',
+            team: 'Redline Dynamics FPV',
+            qrString: 'PASS: APX-LAN-8491-07'
+        },
+        kaizen: {
+            idTag: 'APX-2026-COL-0012',
+            callsign: 'KAIZEN-01',
+            realName: 'Alejandro Silva • Medellín, COL',
+            tier: 'APEX S-CLASS MASTER',
+            photo: 'assets/img/team/pilot_2.png',
+            elo: '1,180 PTS',
+            wins: '12 WINS',
+            podiums: '22 PODIOS',
+            bestLap: '34.110s',
+            channel: 'CH-R2 (5695 MHz)',
+            team: 'Apex Factory Racing',
+            qrString: 'PASS: APX-LAN-1285-01'
+        },
+        valkyrie: {
+            idTag: 'APX-2026-COL-0099',
+            callsign: 'VALKYRIE-09',
+            realName: 'Elena Rostova • Bogotá, COL',
+            tier: 'APEX S-CLASS PRO LICENSED',
+            photo: 'assets/img/team/pilot_1.png',
+            elo: '1,090 PTS',
+            wins: '9 WINS',
+            podiums: '18 PODIOS',
+            bestLap: '34.890s',
+            channel: 'CH-R3 (5732 MHz)',
+            team: 'Ghost Racing Team',
+            qrString: 'PASS: APX-LAN-9921-09'
+        }
+    };
+
+    const chipBtns = document.querySelectorAll('.btn-chip-pilot');
+    if (chipBtns.length > 0) {
+        chipBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                chipBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const key = btn.getAttribute('data-pilot');
+                const data = pilotData[key];
+                if (!data) return;
+
+                const passIdTag = document.getElementById('passIdTag');
+                const passCallsign = document.getElementById('passportCallsign');
+                const passRealName = document.getElementById('passportRealName');
+                const passTier = document.getElementById('passportTier');
+                const passPhoto = document.getElementById('passportPhoto');
+                const passEloVal = document.getElementById('passEloVal');
+                const passWinsVal = document.getElementById('passWinsVal');
+                const passPodiumsVal = document.getElementById('passPodiumsVal');
+                const passBestLapVal = document.getElementById('passBestLapVal');
+                const passChannelVal = document.getElementById('passChannelVal');
+                const passTeamVal = document.getElementById('passTeamVal');
+                const passQrString = document.getElementById('passQrString');
+
+                if (passIdTag) passIdTag.textContent = data.idTag;
+                if (passCallsign) passCallsign.textContent = data.callsign;
+                if (passRealName) passRealName.textContent = data.realName;
+                if (passTier) passTier.textContent = data.tier;
+                if (passPhoto) passPhoto.src = data.photo;
+                if (passEloVal) passEloVal.textContent = data.elo;
+                if (passWinsVal) passWinsVal.textContent = data.wins;
+                if (passPodiumsVal) passPodiumsVal.textContent = data.podiums;
+                if (passBestLapVal) passBestLapVal.textContent = data.bestLap;
+                if (passChannelVal) passChannelVal.textContent = data.channel;
+                if (passTeamVal) passTeamVal.textContent = data.team;
+                if (passQrString) passQrString.textContent = data.qrString;
+            });
+        });
+    }
+});
+
+// ==========================================================================
+// CONTROLADOR DE LA TIENDA OFICIAL & RECOMPENSAS DE PODIO
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Filtros por Categoría
+    const storeFilters = document.querySelectorAll('.store-filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    if (storeFilters.length > 0) {
+        storeFilters.forEach(filterBtn => {
+            filterBtn.addEventListener('click', () => {
+                storeFilters.forEach(b => b.classList.remove('active'));
+                filterBtn.classList.add('active');
+
+                const category = filterBtn.getAttribute('data-category');
+                productCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    if (category === 'all' || cardCat === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    // 2. Modal de Compra / Canje Próximamente
+    const storeModal = document.getElementById('storeModal');
+    const closeStoreModalBtn = document.getElementById('closeStoreModalBtn');
+    const dismissStoreModalBtn = document.getElementById('dismissStoreModalBtn');
+    const storeModalTitle = document.getElementById('storeModalTitle');
+    const storeModalDesc = document.getElementById('storeModalDesc');
+
+    const openStoreModal = (productName, costText, isPoints) => {
+        if (!storeModal) return;
+
+        if (storeModalTitle) {
+            storeModalTitle.textContent = `${productName.toUpperCase()}`;
+        }
+        if (storeModalDesc) {
+            storeModalDesc.innerHTML = `
+                El producto <strong>"${productName}"</strong> con valor de <strong>${costText}</strong> se encuentra actualmente en fase de prototipado y desarrollo.<br><br>
+                ${isPoints 
+                    ? '¡Tus <strong>2,450 Apex Points de Podio</strong> se encuentran registrados en tu cuenta para canje inmediato en el lanzamiento oficial!' 
+                    : 'La pasarela de pago con dinero real se habilitará junto al stock oficial en la próxima fase del proyecto.'}
+            `;
+        }
+        storeModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeStoreModal = () => {
+        if (storeModal) {
+            storeModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    };
+
+    document.querySelectorAll('.btn-buy-points').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const prod = btn.getAttribute('data-product') || 'Artículo';
+            const cost = btn.getAttribute('data-cost') || 'Puntos';
+            openStoreModal(prod, cost, true);
+        });
+    });
+
+    document.querySelectorAll('.btn-buy-usd').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const prod = btn.getAttribute('data-product') || 'Artículo';
+            const cost = btn.getAttribute('data-cost') || '$USD';
+            openStoreModal(prod, cost, false);
+        });
+    });
+
+    if (closeStoreModalBtn) closeStoreModalBtn.addEventListener('click', closeStoreModal);
+    if (dismissStoreModalBtn) dismissStoreModalBtn.addEventListener('click', closeStoreModal);
+
+    if (storeModal) {
+        storeModal.addEventListener('click', (e) => {
+            if (e.target === storeModal) closeStoreModal();
+        });
+    }
+});

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   MODULE 4: LAN HUB & TOURNAMENTS STYLES
+   ========================================================================== */
+
+.lan-lobby-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.lobby-banner-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.lobby-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+.lobby-banner-title {
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.lobby-banner-desc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* TOURNAMENT CARDS */
+.tournaments-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trn-card-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trn-card-item.is-live {
+  border-color: var(--neon-red);
+  box-shadow: 0 0 15px rgba(215, 15, 35, 0.2);
+}
+
+.trn-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trn-status-badge {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 900;
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.status-live {
+  background: var(--neon-red-soft);
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+}
+
+.status-open {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.status-upcoming {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.trn-slots-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.trn-title-text {
+  font-family: var(--font-hud);
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.trn-location-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--neon-red);
+}
+
+.trn-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: #111116;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.meta-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.meta-chip.prize-chip {
+  color: var(--accent-yellow);
+  font-weight: 800;
+}
+
+.trn-desc-text {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ACTIONS */
+.btn-register-trn {
+  width: 100%;
+  background: var(--neon-red);
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--neon-red-glow);
+  transition: all 0.2s;
+}
+
+.btn-register-trn:hover {
+  background: #f0172e;
+}
+
+.registered-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--accent-green);
+  border-radius: 6px;
+  padding: 9px;
+  color: var(--accent-green);
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.btn-full-room {
+  background: #202028;
+  color: var(--text-muted);
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 9px;
+  text-align: center;
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   MODAL DE INSCRIPCIÓN & TICKET QR
+   ========================================================================== */
+
+.modal-screen-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-screen-overlay.active {
+  display: flex;
+}
+
+.modal-inner-card {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--neon-red);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 0 30px var(--neon-red-glow);
+}
+
+.modal-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-head-title {
+  font-family: var(--font-hud);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.btn-close-modal {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.selected-event-box {
+  background: #111116;
+  border-left: 3px solid var(--neon-red);
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.selected-ev-title {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.selected-ev-track {
+  font-size: 0.65rem;
+  color: var(--neon-red);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.field-input-box {
+  background: #101015;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 9px 10px;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.field-input-box:focus {
+  border-color: var(--neon-red);
+}
+
+.chassis-pick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.chassis-pick-opt {
+  background: #101015;
+  border: 1px solid var(--border-dark);
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chassis-pick-opt.active {
+  border-color: var(--neon-red);
+  background: var(--neon-red-soft);
+  color: #fff;
+}
+
+.btn-confirm-reg {
+  background: var(--neon-red);
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* SUCCESS TICKET QR PASS */
+.ticket-pass-card {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--accent-green);
+  border-radius: 12px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.ticket-icon-check {
+  font-size: 2.2rem;
+  color: var(--accent-green);
+}
+
+.ticket-pass-title {
+  font-family: var(--font-hud);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.ticket-pass-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.qr-code-box {
+  background: #08080c;
+  border: 1px solid var(--border-cyan);
+  border-radius: 8px;
+  padding: 14px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.qr-dummy-graphic {
+  font-size: 5rem;
+  color: var(--accent-cyan);
+}
+
+.qr-pass-code-txt {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+}
+
+.btn-dismiss-ticket {
+  width: 100%;
+  background: #1f2028;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 10px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
