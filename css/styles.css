@@ -1027,7 +1027,7 @@ body.tema-claro .footer-links a:hover {
     color: var(--rojo-neon);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
     .stat-divider { display: none; }
     .footer-content { flex-direction: column; text-align: center; }
 
@@ -2251,11 +2251,6 @@ body.tema-claro .ai-chat-input-row input {
 /* ==========================================================================
    DISEÑO RESPONSIVO (MOBILE OPTIMIZATION)
    ========================================================================== */
-@media (max-width: 992px) {
-    .navbar { padding: 10px 4%; }
-    .nav-menu { display: none; } /* Ocultar menú en móvil para simplificar, se podría añadir un burger menu luego */
-}
-
 @media (max-width: 768px) {
     .hero-content h1 { font-size: 2.2rem; }
     .hero-content p { font-size: 0.9rem; }
@@ -2269,6 +2264,39 @@ body.tema-claro .ai-chat-input-row input {
     .form-shifter-column { display: none; } /* Ocultar palanca en móvil para ahorrar espacio */
     
     .logo-text { display: none; } /* Solo icono en móviles pequeños */
+
+    /* Optimización de botones flotantes */
+    .boton-tema {
+        bottom: 20px;
+        right: 18px;
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+    
+    .boton-ai-coach {
+        bottom: 20px;
+        left: 18px;
+        height: 46px;
+        padding: 0 14px 0 10px;
+        gap: 8px;
+    }
+
+    .boton-ai-coach .ai-avatar-pulse {
+        width: 28px;
+        height: 28px;
+        font-size: 0.95rem;
+    }
+
+    .boton-ai-coach .ai-btn-text {
+        font-size: 0.72rem;
+    }
+
+    .ai-modal-card {
+        width: 94%;
+        max-height: 88vh;
+        padding: 16px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -2276,6 +2304,42 @@ body.tema-claro .ai-chat-input-row input {
     .btn-cta { padding: 8px 15px; font-size: 0.8rem; }
     .login-modal-card { padding: 30px 20px; }
     .rpm-number { font-size: 3rem; }
+
+    .boton-tema {
+        bottom: 16px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .boton-ai-coach {
+        bottom: 16px;
+        left: 12px;
+        height: 42px;
+        padding: 0 10px 0 8px;
+        gap: 6px;
+    }
+
+    .boton-ai-coach .ai-avatar-pulse {
+        width: 26px;
+        height: 26px;
+        font-size: 0.85rem;
+    }
+
+    .boton-ai-coach .ai-btn-text {
+        font-size: 0.68rem;
+    }
+
+    .ai-modes-tabs {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .ai-chat-messages {
+        min-height: 180px;
+        max-height: 240px;
+    }
 }
 
 /* ==========================================================================
