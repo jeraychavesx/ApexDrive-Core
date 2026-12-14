@@ -2548,3 +2548,178 @@ body.tema-claro .product-image-box {
     background: #fdf2f2;
 }
 
+/* ==========================================================================
+   BANNERS DE ACCESO A MÓDULOS DEDICADOS (PASAPORTE & TIENDA)
+   ========================================================================== */
+.modules-showcase-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.modules-showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+@media (min-width: 900px) {
+    .modules-showcase-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.module-preview-card {
+    background: linear-gradient(135deg, rgba(20, 20, 26, 0.95) 0%, rgba(12, 12, 16, 0.98) 100%);
+    border: 1px solid rgba(215, 15, 35, 0.35);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    transition: all 0.3s ease;
+}
+
+.module-preview-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--rojo-neon);
+    box-shadow: 0 0 12px var(--rojo-glow);
+}
+
+.module-preview-card.store-card::before {
+    background: var(--oro-podio);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+}
+
+.module-preview-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rojo-neon);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(215, 15, 35, 0.2);
+}
+
+.module-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.module-preview-icon {
+    font-size: 2.2rem;
+    color: var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.1);
+    border: 1px solid rgba(215, 15, 35, 0.3);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.module-preview-card.store-card .module-preview-icon {
+    color: var(--oro-podio);
+    background: rgba(251, 191, 36, 0.1);
+    border-color: rgba(251, 191, 36, 0.3);
+}
+
+.module-preview-titles h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.module-preview-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.68rem;
+    color: var(--rojo-neon);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.module-preview-card.store-card .module-preview-tag {
+    color: var(--oro-podio);
+}
+
+.module-preview-desc {
+    color: var(--texto-secundario);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.module-preview-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.module-feat-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(160, 160, 165, 0.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    color: #cbd5e1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.module-btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--rojo-neon), #a80c1b);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(215, 15, 35, 0.3);
+    transition: all 0.25s ease;
+}
+
+.module-btn-link:hover {
+    background: linear-gradient(135deg, #ff1744, var(--rojo-neon));
+    box-shadow: 0 0 20px var(--rojo-glow);
+    transform: translateY(-2px);
+}
+
+.module-btn-link.store-btn {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+}
+
+.module-btn-link.store-btn:hover {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+body.tema-claro .module-preview-card {
+    background: #ffffff;
+    border-color: rgba(215, 15, 35, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+body.tema-claro .module-preview-titles h3 {
+    color: #1f2937;
+}
+
+body.tema-claro .module-feat-pill {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+

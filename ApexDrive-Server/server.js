@@ -31,8 +31,8 @@ app.use(express.json());
 // ====================================================================
 // Soporta cualquier distribución de carpetas en Visual Studio Code
 const candidateFrontendDirs = [
-  path.join(__dirname, '..', 'ApexDrive-Mobile-App'),
   path.join(__dirname, '..'),
+  path.join(__dirname, '..', 'ApexDrive-Mobile-App'),
   __dirname,
   path.join(__dirname, 'public'),
   process.cwd(),
