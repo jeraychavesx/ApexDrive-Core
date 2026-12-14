@@ -505,75 +505,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+// ==========================================================================
+// CONTROLADOR DEL LOADER HOLOGRÁFICO (FAST-LAUNCH 1.4s) - APEXDRIVE CORE
+// ==========================================================================
 document.addEventListener("DOMContentLoaded", () => {
   const loader = document.getElementById("pageLoader");
   const rpmValue = document.getElementById("rpmValue");
   const leds = document.querySelectorAll(".shift-bar .led");
-  const carWrapper = document.getElementById("carWrapper");
   const gearDisplay = document.getElementById("gearDisplay");
   const statusText = document.getElementById("statusText");
+  const reactorProgress = document.getElementById("reactorProgress");
+  const loaderPwm = document.getElementById("loaderPwm");
+  const loaderPing = document.getElementById("loaderPing");
+  const waveBars = document.querySelectorAll(".loader-wave-bars .w-bar");
 
   if (!loader) return;
 
-  const minRPM = 1000;
-  const maxRPM = 9200;
-  const totalDuration = 1300; // Exactamente 1.3 segundos
-  const updateInterval = 20;   // Bucle de alta tasa de refresco (20ms)
+  const minRPM = 1200;
+  const maxRPM = 9450;
+  const totalDuration = 1400; // 1.4 segundos de secuencia cinemática
+  const updateInterval = 20;
   const totalSteps = totalDuration / updateInterval;
   let currentStep = 0;
 
+  const circumference = 515; // 2 * PI * 82 ≈ 515.2
+
   const timer = setInterval(() => {
     currentStep++;
-    const progress = currentStep / totalSteps; // Escala 0.0 a 1.0
+    const progress = Math.min(1.0, currentStep / totalSteps);
+    const easedProgress = Math.pow(progress, 1.6);
 
-    // Curva de aceleración ágil (Acelera fuerte hacia el final)
-    const easedProgress = Math.pow(progress, 1.8);
-
-    // Renderizado de RPMs
+    // 1. Renderizado de RPMs y PWM
     const currentRPM = Math.floor(minRPM + (maxRPM - minRPM) * easedProgress);
-    rpmValue.textContent = currentRPM.toString().padStart(4, "0");
+    if (rpmValue) rpmValue.textContent = currentRPM.toString().padStart(4, "0");
+    
+    const currentPwm = Math.floor(easedProgress * 100);
+    if (loaderPwm) loaderPwm.textContent = `${currentPwm}%`;
 
-    // Desplazamiento del coche (de 0% a 80%)
-    const carPos = easedProgress * 80;
-    if (carWrapper) {
-      carWrapper.style.left = `${carPos}%`;
+    // 2. Anillo de Progreso Circular SVG
+    if (reactorProgress) {
+      const offset = circumference - (easedProgress * circumference);
+      reactorProgress.style.strokeDashoffset = offset;
     }
 
-    // Encendido dinámico de LEDs
-    const activeLeds = Math.floor(easedProgress * leds.length);
+    // 3. Encendido Dinámico de LEDs
+    const activeLeds = Math.floor(easedProgress * (leds.length + 1));
     leds.forEach((led, idx) => {
       if (idx < activeLeds) {
         led.classList.add("active");
       }
     });
 
-    // Cambios de marchas ultrarrápidos
-    if (easedProgress > 0.65) {
-      gearDisplay.textContent = "GEAR 3";
-      statusText.textContent = "BOOST ACTIVE";
-      carWrapper.classList.add("drifting");
-    } else if (easedProgress > 0.30) {
-      gearDisplay.textContent = "GEAR 2";
-      statusText.textContent = "ACCELERATING";
+    // 4. Ecualizador de Barras de Onda de Telemetría
+    waveBars.forEach((bar, idx) => {
+      const barHeight = Math.floor(4 + Math.random() * 14 * easedProgress);
+      bar.style.height = `${barHeight}px`;
+      if (easedProgress > 0.2) bar.classList.add("active");
+    });
+
+    // 5. Secuencia de Estados en Terminal
+    if (easedProgress > 0.85) {
+      if (gearDisplay) gearDisplay.textContent = "GEAR: 4";
+      if (statusText) statusText.textContent = "SYSTEM READY // HYPERDRIVE LAUNCH";
+      if (loaderPing) loaderPing.textContent = "8ms";
+    } else if (easedProgress > 0.55) {
+      if (gearDisplay) gearDisplay.textContent = "GEAR: 3";
+      if (statusText) statusText.textContent = "ENGAGING APEX PRO HYPERDRIVE...";
+      if (loaderPing) loaderPing.textContent = "10ms";
+    } else if (easedProgress > 0.25) {
+      if (gearDisplay) gearDisplay.textContent = "GEAR: 2";
+      if (statusText) statusText.textContent = "SYNCING 5.8 GHz FPV VIDEO FEED...";
+      if (loaderPing) loaderPing.textContent = "11ms";
     }
 
-    // Finalización precisa a los 1.3s
+    // 6. Cierre y Transición Suave
     if (currentStep >= totalSteps) {
       clearInterval(timer);
-      
-      // Ilumina toda la barra de cambio
       leds.forEach(led => led.classList.add("active"));
+      if (reactorProgress) reactorProgress.style.strokeDashoffset = 0;
 
-      // Salida rápida del auto
-      carWrapper.classList.remove("drifting");
-      carWrapper.classList.add("exit-sweep");
-
-      // Ocultar pantalla de carga inmediatamente
       setTimeout(() => {
         loader.classList.add("hidden");
-      }, 200);
+      }, 150);
     }
-
   }, updateInterval);
 });
 
@@ -855,3 +869,193 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// ==========================================================================
+// CONTROLADOR DEL APEX AI TELEMETRY COACH & PADDOCK COPILOT
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const aiModal = document.getElementById('aiCoachModal');
+    const aiLauncher = document.getElementById('aiCoachLauncher');
+    const navAiBtn = document.getElementById('navAiCoachBtn');
+    const closeAiBtn = document.getElementById('closeAiCoachBtn');
+    const aiChatForm = document.getElementById('aiChatForm');
+    const aiChatInput = document.getElementById('aiChatInput');
+    const aiChatMessages = document.getElementById('aiChatMessages');
+    const modeBtns = document.querySelectorAll('.ai-mode-btn');
+    const promptChips = document.querySelectorAll('.ai-prompt-chip');
+
+    let activeAiMode = 'telemetry';
+
+    // 1. Abrir y Cerrar Modal
+    const openAiModal = () => {
+        if (aiModal) {
+            aiModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (aiChatInput) setTimeout(() => aiChatInput.focus(), 100);
+        }
+    };
+
+    const closeAiModal = () => {
+        if (aiModal) {
+            aiModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    };
+
+    if (aiLauncher) aiLauncher.addEventListener('click', openAiModal);
+    if (navAiBtn) navAiBtn.addEventListener('click', openAiModal);
+    if (closeAiBtn) closeAiBtn.addEventListener('click', closeAiModal);
+
+    if (aiModal) {
+        aiModal.addEventListener('click', (e) => {
+            if (e.target === aiModal) closeAiModal();
+        });
+    }
+
+    // 2. Cambio de Pestañas / Modos
+    modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            modeBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeAiMode = btn.getAttribute('data-mode') || 'telemetry';
+
+            let modeNotice = "";
+            if (activeAiMode === 'telemetry') {
+                modeNotice = "🏎️ **Modo Activo: Telemetría & Ghost Sectors.** Listo para analizar deltas de vuelta, velocidad de ápice y puntos de frenada del chasis Zero-1.";
+            } else if (activeAiMode === 'paddock') {
+                modeNotice = "🛠️ **Modo Activo: Setup & Rulebook.** Consulta sobre peso oficial en báscula (482g ±5g), frecuencia FPV 5.8 GHz (CH-R1 5658 MHz) o batería LiPo 2S 100C.";
+            } else if (activeAiMode === 'quick') {
+                modeNotice = "📊 **Diagnóstico Rápido de Pista:**\n• Sector 1: Frenada en 14.5m (-0.12s)\n• Sector 2: Vértice a 48 km/h (+0.04s)\n• Sector 3: Boost activado al salir de C4 (ÓPTIMO)\n• Tiempo Estimado: 34.180s (Ritmo de Podio)";
+            }
+
+            appendAiMessage(modeNotice);
+        });
+    });
+
+    // 3. Renderizado de Mensajes en el Chat
+    function appendUserMessage(text) {
+        if (!aiChatMessages) return;
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message msg-user';
+        msgDiv.innerHTML = `
+            <div class="msg-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="msg-bubble">
+                <div class="msg-sender">PILOTO</div>
+                <div class="msg-text">${escapeHtml(text)}</div>
+            </div>
+        `;
+        aiChatMessages.appendChild(msgDiv);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+    }
+
+    function appendAiMessage(rawText) {
+        if (!aiChatMessages) return;
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-message msg-ai';
+        
+        const formattedHtml = formatAiResponse(rawText);
+
+        msgDiv.innerHTML = `
+            <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="msg-bubble">
+                <div class="msg-sender">APEX AI COACH</div>
+                <div class="msg-text"></div>
+            </div>
+        `;
+        aiChatMessages.appendChild(msgDiv);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+        const textContainer = msgDiv.querySelector('.msg-text');
+        
+        // Efecto de tipeo cinemático tipo HUD
+        let index = 0;
+        const plainText = formattedHtml;
+        textContainer.innerHTML = plainText; // Render directo con formato rico
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatAiResponse(text) {
+        return text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/\n/g, '<br>');
+    }
+
+    // 4. Base de Conocimiento Inteligente Integrada (Client-Side NLP)
+    function generateLocalAiResponse(queryText) {
+        const q = queryText.toLowerCase();
+
+        if (q.includes('sector') || q.includes('curva') || q.includes('vuelta') || q.includes('tiempo') || q.includes('fren')) {
+            return "📊 **Análisis de Telemetría (Sector Deltas):** Para optimizar tus vueltas en el circuito Zero-1, anticipa la frenada en la horquilla del Sector 1 a 14.5m del vértice. En el Sector 2 (eses rápidas), mantén un 45% de acelerador constante sin soltar para aprovechar la sustentación aerodinámica y ganar ~0.25s contra el Ghost Lap.";
+        }
+        if (q.includes('peso') || q.includes('reglamento') || q.includes('báscula') || q.includes('bascula') || q.includes('chasis') || q.includes('zero-1')) {
+            return "⚖️ **Reglamento Técnico FIA-Apex (Chasis Zero-1):** El peso reglamentario oficial en báscula es de **482g** con una tolerancia máxima de **±5g**. El chasis debe ser impreso en filamento **PETG Carbon**, montando el motor Brushless estandarizado de 3500KV con relación de piñón/corona 19T/48T.";
+        }
+        if (q.includes('fpv') || q.includes('frecuencia') || q.includes('canal') || q.includes('video') || q.includes('5.8')) {
+            return "📡 **Setup de Transmisión FPV 5.8 GHz:** La frecuencia oficial para la grilla de teleoperación LAN es el canal **CH-R1 (5658 MHz)** a 25mW de potencia. Asegúrate de que la antena circular polarizada esté a 90° respecto al suelo para evitar sombras de señal en curvas cerradas.";
+        }
+        if (q.includes('batería') || q.includes('bateria') || q.includes('lipo') || q.includes('voltaje')) {
+            return "🔋 **Gestión de Batería LiPo:** Las especificaciones oficiales exigen paquetes **LiPo 2S 7.4V de 1500mAh 100C**. La alarma de telemetría de corte de seguridad se dispara automáticamente a los 3.3V por celda (6.6V totales) para proteger el variador PWM.";
+        }
+        if (q.includes('boost') || q.includes('nitro') || q.includes('turbo')) {
+            return "⚡ **Estrategia de Boost:** Dispones de 1 activación de Boost Nitro (3.0s) por stint de carrera. El momento óptimo de activación es al salir de la curva 4 encarando la recta principal, cuando la telemetría registra > 80% de tracción en el eje trasero.";
+        }
+        if (q.includes('licencia') || q.includes('superlicencia') || q.includes('elo') || q.includes('puntos')) {
+            return "🏆 **Superlicencia FIA-Apex & Ranking ELO:** Los pilotos inician en Clase C con 1,000 Puntos ELO. Para ascender a S-Class Pro requieres superar los 1,200 Puntos ELO, registrar al menos 10 podios oficiales y mantener 12/12 puntos de superlicencia limpios sin penalizaciones de boxes.";
+        }
+        if (q.includes('hola') || q.includes('buenas') || q.includes('inicio')) {
+            return "👋 **¡Hola, Piloto!** Estoy listo para asistirte en boxes. Puedes preguntarme sobre telemetría de pista, cómo calibrar tu chasis Zero-1 o consultar el reglamento de los próximos torneos.";
+        }
+
+        return `🤖 **Apex AI Telemetry Engine:** He procesado tu consulta: *"${queryText}"*. Nuestro enlace LAN de telemetría está activo a < 12ms. Puedes consultar datos sobre trazadas óptimas, configuración del chasis Zero-1 PETG Carbon o cómo clasificar a los torneos oficiales.`;
+    }
+
+    // 5. Envío de Consultas (con intento REST y fallback NLP instantáneo)
+    async function processUserQuery(userText) {
+        if (!userText || !userText.trim()) return;
+        const cleanText = userText.trim();
+        appendUserMessage(cleanText);
+
+        try {
+            const res = await fetch('/api/ai-coach/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: cleanText, mode: activeAiMode })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                appendAiMessage(data.response || generateLocalAiResponse(cleanText));
+                return;
+            }
+        } catch (e) {
+            // Fallback silencioso y fluido al motor local
+        }
+
+        // Respuesta local si el servidor no está corriendo
+        setTimeout(() => {
+            appendAiMessage(generateLocalAiResponse(cleanText));
+        }, 180);
+    }
+
+    if (aiChatForm) {
+        aiChatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = aiChatInput.value;
+            aiChatInput.value = '';
+            processUserQuery(val);
+        });
+    }
+
+    // 6. Chips de Sugerencias Rápidas
+    promptChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const prompt = chip.getAttribute('data-prompt');
+            if (prompt) processUserQuery(prompt);
+        });
+    });
+});
+
