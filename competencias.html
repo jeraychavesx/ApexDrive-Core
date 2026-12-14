@@ -41,7 +41,6 @@
                 <li><a href="index.html#caracteristicas" class="dropdown-link">Características</a></li>
                 <li><a href="index.html#flota" class="dropdown-link">Flota Zero-1</a></li>
                 <li><a href="index.html#ranking" class="dropdown-link">Ranking</a></li>
-                <li><a href="index.html#modulos" class="dropdown-link">Ecosistema</a></li>
                 <li><a href="index.html#equipo" class="dropdown-link">Equipo</a></li>
                 <li><a href="index.html#contacto" class="dropdown-link">Contacto</a></li>
             </ul>
@@ -76,20 +75,46 @@
 
     <!-- ÁREA DE ACCIONES (CTA + SWITCH TEMA) -->
     <div class="nav-actions">
+        <button class="btn-ai-nav" id="navAiCoachBtn" aria-label="Abrir Apex AI Coach"><i class="fa-solid fa-robot"></i> AI Coach</button>
         <a href="#" class="btn-cta" id="openLoginBtn">Acceder</a>
     </div>
 </nav>
 <div class="spacer"></div>
 </header>
 <body>
-    <div id="pageLoader" class="page-loader">
+<div id="pageLoader" class="page-loader">
   <div class="loader-hud-content">
     
-    <div class="rpm-display">
-      <span class="rpm-number" id="rpmValue">0000</span>
-      <span class="rpm-label">RPM</span>
+    <!-- Outer Telemetry Reticle Arc -->
+    <div class="hud-reactor-circle">
+      <svg class="reactor-svg" viewBox="0 0 200 200">
+        <circle class="reactor-track" cx="100" cy="100" r="82" />
+        <circle class="reactor-ticks" cx="100" cy="100" r="72" stroke-dasharray="2 6" />
+        <circle class="reactor-progress" id="reactorProgress" cx="100" cy="100" r="82" />
+      </svg>
+      
+      <!-- Core Monogram / Icon with Scanline -->
+      <div class="reactor-core-badge">
+        <img src="assets/img/logo.png" alt="ApexDrive Core" class="reactor-logo-img">
+        <div class="reactor-scanline"></div>
+      </div>
     </div>
 
+    <!-- Telemetry Readouts -->
+    <div class="loader-telemetry-cluster">
+      <div class="loader-subtag"><span class="pulse-dot-red"></span> LAN LINK: 5.8 GHz // CH-R1</div>
+      <div class="rpm-display">
+        <span class="rpm-number" id="rpmValue">0000</span>
+        <span class="rpm-label">RPM</span>
+      </div>
+      <div class="loader-metrics-row">
+        <span class="metric-pill">PING: <strong id="loaderPing">8ms</strong></span>
+        <span class="metric-pill">PWM: <strong id="loaderPwm">0%</strong></span>
+        <span class="metric-pill">STATUS: <strong class="text-green">ONLINE</strong></span>
+      </div>
+    </div>
+
+    <!-- Sequential Shift LED Cluster -->
     <div class="shift-bar">
       <span class="led green"></span>
       <span class="led green"></span>
@@ -98,20 +123,27 @@
       <span class="led yellow"></span>
       <span class="led red"></span>
       <span class="led red"></span>
+      <span class="led red"></span>
       <span class="led shift"></span>
     </div>
 
-    <div class="track-container">
-      <div class="car-wrapper" id="carWrapper">
-        <img src="assets/carro-apexdrive.png.png" alt="ApexDrive Car" class="car-img" id="carImg">
-      </div>
-      <div class="track-baseline"></div>
+    <!-- Equalizer / Waveform Bar -->
+    <div class="loader-wave-bars">
+      <span class="w-bar b1"></span>
+      <span class="w-bar b2"></span>
+      <span class="w-bar b3"></span>
+      <span class="w-bar b4"></span>
+      <span class="w-bar b5"></span>
+      <span class="w-bar b6"></span>
+      <span class="w-bar b7"></span>
+      <span class="w-bar b8"></span>
     </div>
 
+    <!-- Boot Terminal Status Line -->
     <div class="status-footer">
-      <span id="gearDisplay" class="gear-text">GEAR 1</span>
+      <span id="gearDisplay" class="gear-text">GEAR: 1</span>
       <span class="status-divider">/</span>
-      <span class="status-text" id="statusText">LAUNCHING...</span>
+      <span class="status-text" id="statusText">CALIBRATING ZERO-1 TELEMETRY BUS...</span>
     </div>
 
   </div>
@@ -417,9 +449,73 @@
     </div>
 </footer>
 
+<!-- BOTÓN FLOTANTE APEX AI COACH -->
+<button class="boton-ai-coach" id="aiCoachLauncher" aria-label="Abrir Apex AI Coach">
+    <div class="ai-avatar-pulse">
+        <i class="fa-solid fa-robot"></i>
+        <span class="ai-online-dot"></span>
+    </div>
+    <span class="ai-btn-text">APEX AI COACH</span>
+</button>
+
 <button class="boton-tema" id="interruptor" aria-label="Cambiar tema">
     <i class="fas fa-moon"></i>
 </button>
+
+<!-- MODAL DEL APEX AI TELEMETRY COACH & PADDOCK COPILOT -->
+<div class="login-modal-overlay" id="aiCoachModal">
+    <div class="ai-modal-card">
+        <div class="ai-modal-header">
+            <div class="ai-header-left">
+                <div class="ai-avatar-badge">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="status-indicator-light light-online"></span>
+                </div>
+                <div>
+                    <div class="ai-brand-title">APEX AI RACE CONTROL <span class="ai-version-tag">v2.6</span></div>
+                    <div class="ai-status-sub"><span class="pulse-dot-red"></span> COPILOTO DE PADDOCK // LATENCIA &lt; 12ms</div>
+                </div>
+            </div>
+            <button class="login-close" id="closeAiCoachBtn" aria-label="Cerrar AI Coach"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Tabs de Modo de Inteligencia Artificial -->
+        <div class="ai-modes-tabs">
+            <button class="ai-mode-btn active" data-mode="telemetry"><i class="fa-solid fa-chart-line"></i> Telemetría & Ghost</button>
+            <button class="ai-mode-btn" data-mode="paddock"><i class="fa-solid fa-wrench"></i> Setup & Rulebook</button>
+            <button class="ai-mode-btn" data-mode="quick"><i class="fa-solid fa-bolt"></i> Diagnóstico Rápido</button>
+        </div>
+
+        <!-- Contenedor del Chat e Historial -->
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message msg-ai">
+                <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="msg-bubble">
+                    <div class="msg-sender">APEX AI COACH</div>
+                    <div class="msg-text">
+                        ¡Saludos, Piloto! Soy tu <strong>Copiloto Virtual de Telemetría e Inteligencia de Paddock</strong>. Puedo analizar tus tiempos por sector, recomendar puntos óptimos de frenada en el chasis Zero-1, resolver dudas técnicas sobre frecuencias FPV 5.8 GHz o guiarte en el Rulebook oficial.<br><br>¿Qué deseas consultar hoy?
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chips de Sugerencias Rápidas -->
+        <div class="ai-quick-prompts-bar" id="aiQuickPrompts">
+            <button class="ai-prompt-chip" data-prompt="¿Cómo optimizar mi tiempo en el Sector 2?">📊 Optimizar Sector 2</button>
+            <button class="ai-prompt-chip" data-prompt="¿Cuál es el peso oficial y tolerancia en báscula del chasis Zero-1?">⚖️ Peso en Báscula Zero-1</button>
+            <button class="ai-prompt-chip" data-prompt="¿Cuál es el canal y frecuencia FPV oficial de competencia?">📡 Frecuencia FPV 5.8 GHz</button>
+            <button class="ai-prompt-chip" data-prompt="¿Cuál es la estrategia recomendada para el Boost Nitro?">⚡ Estrategia de Boost</button>
+        </div>
+
+        <!-- Formulario de Entrada de Pregunta -->
+        <form class="ai-chat-input-row" id="aiChatForm">
+            <input type="text" id="aiChatInput" placeholder="Escribe tu consulta de telemetría, chasis Zero-1 o reglamento..." required autocomplete="off">
+            <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Enviar Mensaje">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
 
 <!-- MODAL DE LOGIN -->
 <div class="login-modal-overlay" id="loginModal">

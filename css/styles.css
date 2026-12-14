@@ -1562,7 +1562,7 @@ body.tema-claro .slot-d.active {
 }
 
 /* ==========================================================================
-   LOADER HUD SIN CUADRO (1.3s FAST-LAUNCH) - APEXDRIVE CORE
+   FUTURISTIC HOLOGRAPHIC HUD LOADER (APEXDRIVE CORE FAST-LAUNCH v2.6)
    ========================================================================== */
 
 .page-loader {
@@ -1571,36 +1571,166 @@ body.tema-claro .slot-d.active {
   width: 100vw;
   height: 100vh;
   background-color: var(--bg-principal, #0b0c10);
-  z-index: 9999;
+  background-image: 
+    radial-gradient(circle at center, rgba(215, 15, 35, 0.15) 0%, transparent 65%),
+    radial-gradient(circle at 50% 120%, rgba(215, 15, 35, 0.2) 0%, transparent 50%);
+  z-index: 99999;
   display: flex;
   justify-content: center;
   align-items: center;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s ease;
-  backdrop-filter: blur(6px); /* Desenfoque sutil si hay fondo debajo */
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.4s ease, 
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.4s ease;
+  backdrop-filter: blur(10px);
 }
 
 .page-loader.hidden {
   opacity: 0;
   visibility: hidden;
+  transform: scale(1.06);
+  filter: blur(8px);
   pointer-events: none;
 }
 
-/* Contenedor Flotante Transparente */
+/* Contenedor Central del HUD */
 .loader-hud-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 90%;
-  max-width: 480px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  max-width: 500px;
   position: relative;
+  text-align: center;
 }
 
-/* 1. Tacómetro Digital Gigante y Minimalista */
+/* Reactor Holográfico Central / Tacómetro Circular */
+.hud-reactor-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reactor-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.reactor-track {
+  fill: none;
+  stroke: rgba(215, 15, 35, 0.12);
+  stroke-width: 5;
+}
+
+.reactor-ticks {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2.5;
+  transform-origin: center;
+  animation: rotateTicks 10s linear infinite;
+}
+
+@keyframes rotateTicks {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.reactor-progress {
+  fill: none;
+  stroke: var(--rojo-neon, #d70f23);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 515;
+  stroke-dashoffset: 515;
+  filter: drop-shadow(0 0 10px rgba(215, 15, 35, 0.85));
+  transition: stroke-dashoffset 0.04s linear;
+}
+
+.reactor-core-badge {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(30, 30, 38, 0.95), rgba(12, 12, 16, 0.98));
+  border: 1.5px solid rgba(215, 15, 35, 0.6);
+  box-shadow: 0 0 25px rgba(215, 15, 35, 0.4), inset 0 0 15px rgba(215, 15, 35, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reactor-logo-img {
+  max-width: 42px;
+  max-height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(215, 15, 35, 0.6));
+  animation: pulseLogo 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes pulseLogo {
+  from { transform: scale(0.95); opacity: 0.85; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+
+.reactor-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  box-shadow: 0 0 8px #fff;
+  animation: scanDown 1.2s infinite ease-in-out;
+}
+
+@keyframes scanDown {
+  0% { top: -10%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+/* Cluster de Telemetría y RPM */
+.loader-telemetry-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.loader-subtag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--rojo-neon);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-dot-red {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--rojo-neon);
+  box-shadow: 0 0 8px var(--rojo-neon);
+  animation: blinkDot 0.8s infinite ease-in-out;
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
 .rpm-display {
   display: flex;
   align-items: baseline;
@@ -1610,37 +1740,61 @@ body.tema-claro .slot-d.active {
 
 .rpm-number {
   font-family: 'Orbitron', sans-serif;
-  font-size: 4.2rem;
+  font-size: 3.6rem;
   font-weight: 900;
-  color: var(--rojo-neon, #ff0055);
-  text-shadow: 0 0 20px var(--rojo-glow, rgba(255, 0, 85, 0.6)),
-               0 0 40px rgba(255, 0, 85, 0.2);
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.4),
+               0 0 30px rgba(215, 15, 35, 0.6);
   letter-spacing: 3px;
   line-height: 1;
 }
 
 .rpm-label {
   font-family: 'Orbitron', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--texto-secundario, #8a8d9b);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--rojo-neon);
   letter-spacing: 3px;
 }
 
-/* 2. Shift Lights Integradas */
+.loader-metrics-row {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(160, 160, 165, 0.15);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.metric-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  color: var(--texto-secundario);
+}
+
+.metric-pill strong {
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.metric-pill strong.text-green {
+  color: #10b981;
+}
+
+/* Barra de LEDs F1 y Ecualizador */
 .shift-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 25px;
+  gap: 6px;
+  margin-bottom: 15px;
 }
 
 .led {
-  width: 12px;
-  height: 16px;
+  width: 14px;
+  height: 12px;
   border-radius: 2px;
   background-color: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background-color 0.08s ease, box-shadow 0.08s ease;
+  transition: all 0.06s ease;
 }
 
 .led.green.active {
@@ -1654,78 +1808,57 @@ body.tema-claro .slot-d.active {
 }
 
 .led.red.active {
-  background-color: var(--rojo-neon, #ff0055);
-  box-shadow: 0 0 12px var(--rojo-neon, #ff0055);
+  background-color: var(--rojo-neon, #d70f23);
+  box-shadow: 0 0 12px var(--rojo-neon, #d70f23);
 }
 
 .led.shift.active {
-  background-color: #00f3ff;
-  box-shadow: 0 0 15px #00f3ff;
+  background-color: #ff1744;
+  box-shadow: 0 0 16px #ff1744, 0 0 25px rgba(255, 23, 68, 0.8);
+  animation: flashShift 0.15s infinite alternate;
 }
 
-/* 3. Pista de Salida y Auto */
-.track-container {
-  position: relative;
-  width: 100%;
-  height: 45px;
-  margin-bottom: 15px;
+@keyframes flashShift {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.6); }
 }
 
-.car-wrapper {
-  position: absolute;
-  left: 0%;
-  bottom: 4px;
-  width: 90px;
-  transition: transform 0.2s ease;
-  will-change: transform, left;
+.loader-wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  margin-bottom: 16px;
 }
 
-.car-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 0 10px var(--rojo-glow, rgba(255, 0, 85, 0.5)));
+.w-bar {
+  width: 3px;
+  height: 4px;
+  background-color: var(--rojo-neon);
+  border-radius: 1px;
+  transition: height 0.1s ease;
+  opacity: 0.6;
 }
 
-/* Derrape/Desplazamiento ágil en aceleración */
-.car-wrapper.drifting {
-  transform: rotate(-3deg) translateY(-2px);
+.w-bar.active {
+  opacity: 1;
+  box-shadow: 0 0 6px var(--rojo-neon);
 }
 
-.car-wrapper.exit-sweep {
-  transition: left 0.25s cubic-bezier(0.4, 0, 1, 1);
-  left: 115% !important;
-}
-
-/* Línea de pista tipo HUD */
-.track-baseline {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    var(--rojo-neon, #ff0055) 50%, 
-    transparent 100%
-  );
-  box-shadow: 0 0 8px var(--rojo-neon, #ff0055);
-  opacity: 0.8;
-}
-
-/* 4. Footer Telemetría Tecnológica */
 .status-footer {
   font-family: 'Orbitron', sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
+  font-size: 0.76rem;
+  letter-spacing: 1.5px;
   display: flex;
   gap: 10px;
   align-items: center;
+  color: var(--texto-secundario);
 }
 
 .gear-text {
-  color: #00f3ff;
+  color: var(--rojo-neon);
   font-weight: 800;
-  text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+  text-shadow: 0 0 8px rgba(215, 15, 35, 0.6);
 }
 
 .status-divider {
@@ -1733,8 +1866,8 @@ body.tema-claro .slot-d.active {
 }
 
 .status-text {
-  color: var(--texto-secundario, #8a8d9b);
-  font-weight: 500;
+  color: #fff;
+  font-weight: 600;
 }
 
 /* Compatibilidad Automática con Tema Claro */
@@ -1745,6 +1878,374 @@ body.tema-claro .page-loader {
 body.tema-claro .led {
   background-color: rgba(0, 0, 0, 0.08);
   border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   APEX AI TELEMETRY COACH & PADDOCK COPILOT MODAL & WIDGET
+   ========================================================================== */
+
+/* Botón flotante para abrir el AI Coach */
+.boton-ai-coach {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    height: 52px;
+    padding: 0 20px 0 14px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(24, 24, 30, 0.95), rgba(12, 12, 16, 0.98));
+    border: 1.5px solid var(--rojo-neon);
+    color: #fff;
+    cursor: pointer;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(215, 15, 35, 0.25);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.boton-ai-coach:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(215, 15, 35, 0.45);
+    border-color: #ff334b;
+}
+
+.ai-avatar-pulse {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(215, 15, 35, 0.2);
+    border: 1px solid var(--rojo-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rojo-neon);
+    font-size: 1.1rem;
+}
+
+.ai-online-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #10b981;
+    border: 1.5px solid #000;
+    box-shadow: 0 0 6px #10b981;
+}
+
+.ai-btn-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+/* Botón en el Navbar */
+.btn-ai-nav {
+    background: rgba(215, 15, 35, 0.12);
+    border: 1px solid var(--rojo-neon);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+}
+
+.btn-ai-nav:hover {
+    background: var(--rojo-neon);
+    box-shadow: 0 0 12px var(--rojo-glow);
+}
+
+/* Modal del Chatbot */
+.ai-modal-card {
+    background: linear-gradient(135deg, rgba(20, 20, 26, 0.98) 0%, rgba(12, 12, 16, 0.99) 100%);
+    border: 1px solid rgba(215, 15, 35, 0.45);
+    border-radius: 14px;
+    padding: 24px;
+    width: 92%;
+    max-width: 600px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(215, 15, 35, 0.2);
+    position: relative;
+    backdrop-filter: blur(12px);
+}
+
+.ai-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(215, 15, 35, 0.25);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.ai-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-avatar-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(215, 15, 35, 0.15);
+    border: 1px solid var(--rojo-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rojo-neon);
+    font-size: 1.3rem;
+    position: relative;
+}
+
+.ai-brand-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.ai-version-tag {
+    font-size: 0.65rem;
+    color: var(--rojo-neon);
+    background: rgba(215, 15, 35, 0.2);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+}
+
+.ai-status-sub {
+    font-size: 0.7rem;
+    color: var(--texto-secundario);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+/* Tabs de Modos */
+.ai-modes-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ai-mode-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(160, 160, 165, 0.2);
+    color: var(--texto-secundario);
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.ai-mode-btn:hover, .ai-mode-btn.active {
+    background: rgba(215, 15, 35, 0.18);
+    border-color: var(--rojo-neon);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(215, 15, 35, 0.25);
+}
+
+/* Contenedor del Historial */
+.ai-chat-messages {
+    flex: 1;
+    min-height: 240px;
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 4px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rojo-neon) rgba(0, 0, 0, 0.3);
+}
+
+.ai-message {
+    display: flex;
+    gap: 10px;
+    max-width: 88%;
+}
+
+.msg-ai {
+    align-self: flex-start;
+}
+
+.msg-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(215, 15, 35, 0.2);
+    border: 1px solid var(--rojo-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rojo-neon);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.msg-user .msg-avatar {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.msg-bubble {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(160, 160, 165, 0.18);
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.msg-ai .msg-bubble {
+    border-left: 2px solid var(--rojo-neon);
+}
+
+.msg-user .msg-bubble {
+    background: rgba(215, 15, 35, 0.15);
+    border-color: rgba(215, 15, 35, 0.4);
+}
+
+.msg-sender {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--rojo-neon);
+    margin-bottom: 4px;
+}
+
+.msg-user .msg-sender {
+    color: #fff;
+    text-align: right;
+}
+
+.msg-text {
+    font-size: 0.82rem;
+    color: var(--texto-principal);
+    line-height: 1.5;
+}
+
+/* Sugerencias Rápidas */
+.ai-quick-prompts-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 0;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+}
+
+.ai-prompt-chip {
+    background: rgba(10, 10, 14, 0.6);
+    border: 1px solid rgba(215, 15, 35, 0.3);
+    color: #cbd5e1;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ai-prompt-chip:hover {
+    background: rgba(215, 15, 35, 0.2);
+    border-color: var(--rojo-neon);
+    color: #fff;
+}
+
+/* Formulario de Entrada */
+.ai-chat-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.ai-chat-input-row input {
+    flex: 1;
+    background: rgba(10, 10, 14, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.25s ease;
+}
+
+.ai-chat-input-row input:focus {
+    border-color: var(--rojo-neon);
+    box-shadow: 0 0 10px rgba(215, 15, 35, 0.2);
+}
+
+.ai-send-btn {
+    background: var(--rojo-neon);
+    border: none;
+    color: #fff;
+    padding: 0 18px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ai-send-btn:hover {
+    background: #ff1744;
+    box-shadow: 0 0 12px var(--rojo-glow);
+}
+
+body.tema-claro .boton-ai-coach,
+body.tema-claro .ai-modal-card {
+    background: #ffffff;
+    border-color: rgba(215, 15, 35, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.tema-claro .ai-brand-title {
+    color: #1f2937;
+}
+
+body.tema-claro .msg-bubble {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+body.tema-claro .ai-chat-input-row input {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #1f2937;
 }
 
 /* ==========================================================================
