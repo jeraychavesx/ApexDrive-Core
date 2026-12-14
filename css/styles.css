@@ -12,7 +12,7 @@
     --texto-principal: rgb(240, 240, 242);
     --texto-secundario: rgb(160, 160, 165);
     --bg-pattern-opacity: 0.12;
-    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3C!-- Racetrack & Circuit Board Traces --%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.18' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.18'/%3E%3Cpath d='M40 100 L40 220 L80 260 L80 300' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.14'/%3E%3Cpath d='M280 60 L280 180 L240 220 L240 260' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.14'/%3E%3C!-- Racing Line Chicanes --%3E%3Cpath d='M100 160 Q160 120 220 160 T300 160' stroke='%2300f3ff' stroke-width='0.9' stroke-opacity='0.14' stroke-dasharray='6,6'/%3E%3Cpath d='M0 160 Q60 200 120 160' stroke='%2300f3ff' stroke-width='0.9' stroke-opacity='0.14' stroke-dasharray='6,6'/%3E%3C!-- Telemetry Nodes & Sensors --%3E%3Ccircle cx='100' cy='40' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='220' cy='80' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='160' cy='240' r='3.2' fill='%23d70f23' fill-opacity='0.28' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='40' cy='220' r='3.2' fill='%2300f3ff' fill-opacity='0.28' stroke='%2300f3ff' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle cx='280' cy='180' r='3.2' fill='%2300f3ff' fill-opacity='0.28' stroke='%2300f3ff' stroke-width='1' stroke-opacity='0.5'/%3E%3C!-- Corner Apex Crosshairs --%3E%3Cpath d='M135 75 L145 85 M135 85 L145 75' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.35'/%3E%3Cpath d='M255 35 L265 45 M255 45 L265 35' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.35'/%3E%3C!-- Grid Points --%3E%3Ccircle cx='80' cy='80' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='240' cy='160' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='160' cy='160' r='1.8' fill='%23d70f23' fill-opacity='0.35'/%3E%3Ccircle cx='160' cy='80' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='160' cy='280' r='1.2' fill='%23ffffff' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3C!-- Red PCB Circuit Traces --%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.3' stroke-opacity='0.22' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280 L310 280' stroke='%23d70f23' stroke-width='1.3' stroke-opacity='0.22'/%3E%3Cpath d='M40 100 L40 220 L80 260 L80 300' stroke='%23d70f23' stroke-width='1.1' stroke-opacity='0.18'/%3E%3Cpath d='M280 40 L280 180 L240 220 L240 280' stroke='%23d70f23' stroke-width='1.1' stroke-opacity='0.18'/%3E%3Cpath d='M100 160 L160 160 L200 200 L280 200' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.18' stroke-dasharray='8,4'/%3E%3Cpath d='M0 120 L80 120 L120 160 L120 220' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.15'/%3E%3Cpath d='M200 40 L200 120 L240 160 L320 160' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.15'/%3E%3C!-- Red PCB Solder Pads & Vias --%3E%3Ccircle cx='100' cy='40' r='3.4' fill='%23d70f23' fill-opacity='0.35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='220' cy='80' r='3.4' fill='%23d70f23' fill-opacity='0.35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='160' cy='240' r='3.4' fill='%23d70f23' fill-opacity='0.35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='40' cy='220' r='3.4' fill='%23d70f23' fill-opacity='0.35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='280' cy='180' r='3.4' fill='%23d70f23' fill-opacity='0.35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='200' cy='200' r='2.8' fill='%23d70f23' fill-opacity='0.3' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.55'/%3E%3Ccircle cx='120' cy='160' r='2.8' fill='%23d70f23' fill-opacity='0.3' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.55'/%3E%3C!-- Red Test Point Crosshairs --%3E%3Cpath d='M135 75 L145 85 M135 85 L145 75' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.4'/%3E%3Cpath d='M255 35 L265 45 M255 45 L265 35' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.4'/%3E%3Cpath d='M75 255 L85 265 M75 265 L85 255' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.4'/%3E%3C!-- Circuit Micro-Node Grid --%3E%3Ccircle cx='80' cy='80' r='1.2' fill='%23d70f23' fill-opacity='0.25'/%3E%3Ccircle cx='240' cy='160' r='1.2' fill='%23d70f23' fill-opacity='0.25'/%3E%3Ccircle cx='160' cy='160' r='1.8' fill='%23d70f23' fill-opacity='0.4'/%3E%3Ccircle cx='160' cy='80' r='1.2' fill='%23d70f23' fill-opacity='0.25'/%3E%3Ccircle cx='160' cy='280' r='1.2' fill='%23d70f23' fill-opacity='0.25'/%3E%3Ccircle cx='240' cy='280' r='1.2' fill='%23d70f23' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Variables sobreescritas para que el Modo Claro funcione dinámicamente */
@@ -30,7 +30,7 @@ body.tema-claro {
     --accent-soft: #ffe4e6; 
     --nav-bg: #ffffff; 
     --bg-pattern-opacity: 0.06;
-    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.08' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.08'/%3E%3Ccircle cx='100' cy='40' r='3' fill='%23d70f23' fill-opacity='0.15' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.25'/%3E%3Ccircle cx='220' cy='80' r='3' fill='%23d70f23' fill-opacity='0.15' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
+    --bg-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none'%3E%3Cpath d='M20 40 L100 40 L140 80 L220 80 L260 40 L300 40' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.1' stroke-dasharray='12,4,4,4'/%3E%3Cpath d='M40 280 L120 280 L160 240 L240 240 L280 280' stroke='%23d70f23' stroke-width='1.2' stroke-opacity='0.1'/%3E%3Cpath d='M40 100 L40 220 L80 260 L80 300' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.08'/%3E%3Ccircle cx='100' cy='40' r='3.2' fill='%23d70f23' fill-opacity='0.18' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle cx='220' cy='80' r='3.2' fill='%23d70f23' fill-opacity='0.18' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle cx='160' cy='240' r='3.2' fill='%23d70f23' fill-opacity='0.18' stroke='%23d70f23' stroke-width='1' stroke-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * {
@@ -44,7 +44,7 @@ body {
     background-color: var(--bg-principal);
     background-image: 
         radial-gradient(circle at 15% 15%, rgba(215, 15, 35, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 65%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(215, 15, 35, 0.04) 0%, transparent 40%),
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 1px, transparent 1px, transparent 2px),
         var(--bg-pattern-svg);
     background-size: 100% 100%, 100% 100%, 100% 2px, 320px 320px;
@@ -892,30 +892,139 @@ body.tema-claro .team-member.card-style {
     background-color: rgba(160, 160, 165, 0.15);
 }
 
-.footer-hud {
-    background-color: var(--bg-principal);
-    border-top: 1px solid var(--rojo-neon);
-    padding: 30px 6%;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    color: var(--texto-secundario);
+/* ==========================================================================
+   FOOTER (ESTILO CYBERPUNK - ESTRUCTURA ORIGINAL RESTAURADA Y ESTILIZADA)
+   ========================================================================== */
+.footer {
+    background-color: var(--bg-secundario);
+    border-top: 1px solid rgba(215, 15, 35, 0.4);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+    padding: 45px 6% 30px;
+    margin-top: 60px;
+    position: relative;
+    z-index: 10;
 }
 
 .footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
 }
 
-.footer-status {
-    font-family: 'Michroma', sans-serif;
-    font-size: 0.7rem;
-    color: var(--texto-principal);
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-brand img.footer-logo {
+    height: 42px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(215, 15, 35, 0.3));
+}
+
+.footer-brand-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links h4,
+.footer-meta h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--rojo-neon);
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.footer-links a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+    display: inline-block;
+    width: fit-content;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    transform: translateX(4px);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-meta p {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    margin: 0;
+}
+
+.footer-meta p i {
+    color: var(--rojo-neon);
+    font-size: 0.9rem;
+    width: 16px;
+    text-align: center;
+}
+
+.footer-meta .copy {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: rgba(160, 160, 165, 0.7);
+    line-height: 1.4;
+}
+
+@media (max-width: 850px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: left;
+    }
+}
+
+body.tema-claro .footer {
+    background-color: #ffffff;
+    border-top-color: rgba(215, 15, 35, 0.2);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.tema-claro .footer-brand-title {
+    color: #1f2937;
+}
+
+body.tema-claro .footer-links a:hover {
+    color: var(--rojo-neon);
 }
 
 @media (max-width: 768px) {
@@ -1908,6 +2017,19 @@ body.tema-claro .led {
     margin-left: 4px;
     display: inline-block;
     vertical-align: middle;
+}
+
+.nav-badge-pill.badge-en-desarrollo {
+    background: rgba(215, 15, 35, 0.18);
+    border: 1px solid var(--rojo-neon);
+    color: #ff6b6b;
+    box-shadow: 0 0 8px rgba(215, 15, 35, 0.25);
+    animation: pulseBadge 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { opacity: 1; border-color: var(--rojo-neon); }
+    50% { opacity: 0.75; border-color: rgba(255, 107, 107, 0.5); }
 }
 
 /* ==========================================================================
